@@ -1,0 +1,23 @@
+th, td{
+    align-items: center;
+    text-align: center;
+    font-size: 13px; 
+}
+.form-control {
+    width: 100%;
+  }
+  
+  .d-flex {
+    display: flex;
+    flex-direction: column;
+  }
+  
+  @media (min-width: 768px) {
+    .d-flex {
+      flex-direction: row;
+    }
+    .search{
+        width: 500px; 
+    }
+  }
+  

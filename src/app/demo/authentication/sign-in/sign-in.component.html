@@ -1,0 +1,73 @@
+<div class="auth-wrapper">
+  <div class="auth-content">
+    <div class="card">
+      <div class="row align-items-center text-center">
+        <div class="col-md-12">
+          <div class="card-body">
+            <img src="../../../../assets/images/CV Shadow.png" alt="logo" class="img-fluid mb-4" />
+            <h4 class="mb-3 f-w-400">Signin</h4>
+              <!-- login.component.html -->
+              <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+                <div class="input-group mb-2">
+                  <span class="input-group-text" id="basic-addon1"><i class="feather icon-mail"></i></span>
+                  <input type="email" class="form-control" formControlName="username" placeholder="Username" aria-label="Username" aria-describedby="basic-addon1" />
+                </div>
+                <div *ngIf="loginForm.controls['username'].touched && loginForm.controls['username'].invalid" class="text-danger mb-2">
+                  <div *ngIf="loginForm.controls['username'].errors?.['required']">Username is required.</div>
+                  <!-- <div *ngIf="loginForm.controls['username'].errors?.['email']">Please enter a valid email address.</div> -->
+                </div>
+
+                <!-- <div class="input-group mb-2">
+                  <span class="input-group-text" id="basic-addon3"><i class="feather icon-lock"></i></span>
+                  <input type="password" class="form-control" formControlName="password" placeholder="Password" aria-label="Username" aria-describedby="basic-addon3" />
+                </div>
+                <div *ngIf="loginForm.controls['password'].touched && loginForm.controls['password'].invalid" class="text-danger mb-2">
+                  <div *ngIf="loginForm.controls['password'].errors?.['required']">Password is required.</div>
+                  <div *ngIf="loginForm.controls['password'].errors?.['minlength']">Password must be at least 6 characters long.</div>
+                </div> -->
+
+                <div class="position-relative mb-2">
+                  <div class="input-group">
+                    <span class="input-group-text">
+                      <i class="feather icon-lock"></i>
+                    </span>
+                
+                    <input
+                      [type]="showPassword ? 'text' : 'password'"
+                      class="form-control pe-5"
+                      formControlName="password"
+                      placeholder="Password"
+                    />
+                  </div>
+
+                  <button
+                    type="button"
+                    class="btn btn-sm position-absolute top-50 end-0 translate-middle-y me-3 border-0 bg-transparent text-muted"
+                    (click)="togglePasswordVisibility()"
+                    tabindex="-1"
+                    style="z-index: 10;"
+                  >
+                <i class="feather" [ngClass]="showPassword ?  'icon-eye' : 'icon-eye-off'"></i>
+                  </button>
+                </div>
+                
+                <div *ngIf="loginForm.controls['password'].touched && loginForm.controls['password'].invalid" class="text-danger mb-2">
+                  <div *ngIf="loginForm.controls['password'].errors?.['required']">Password is required.</div>
+                  <div *ngIf="loginForm.controls['password'].errors?.['minlength']">Password must be at least 6 characters long.</div>
+                </div>
+                                
+                <div *ngIf="errorMessage" class="text-danger mb-3">{{ errorMessage }}</div>
+
+                <div class="d-grid">
+                  <button type="submit" class="btn btn-block btn-primary mb-4">Signin</button>
+                </div>
+              </form>
+
+            <!-- <p class="mb-2 text-muted">Forgot password? <a href="javascriprt:" class="f-w-400">Reset</a></p> -->
+            <!-- <p class="mb-0 text-muted">Don’t have an account? <a [routerLink]="['/auth/signup']" class="f-w-400">Signup</a></p> -->
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

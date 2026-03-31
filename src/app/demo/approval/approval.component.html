@@ -1,0 +1,108 @@
+
+
+<app-card cardTitle="Ticket Approvals" [options]="false" blockClass="table-border-style">
+  <hr style="margin-top: -12px;">
+    <div class="approval-container table-responsive">
+      <div class="col-12 d-flex gap-1">
+        <!-- <div class="col-12 col-md-8">
+          <input type="text" [(ngModel)]="searchTerm" placeholder="Search..." class="form-control mb-1" />
+        </div> -->
+        <div class="col-12 col-md-4">
+          <select [(ngModel)]="selectedStatus" (change)="filterTickets()" class="form-control mb-1">
+            <option value="Created">Pending</option>
+            <option value="Approved">Approved</option>
+            <option value="Rejected">Rejected</option>
+            <option value="All">All</option>
+          </select>
+        </div>
+      </div>
+     
+      <div>
+        <div  *ngIf="filteredTickets.length==0" class="text-center mt-3">
+          <h6>No Tickets found</h6>
+        </div>
+<div *ngIf="filteredTickets.length>0">
+  <table class="table table table-responsive">
+        <thead>
+          <tr>
+            <th>Employee ID</th>
+            <th>Employee Name</th>
+            <th>Ticket Raised On</th>
+            <th>Issue</th>
+            <th>Description</th>
+            <th>Status</th>
+            <th>Remark</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tbody>
+            <!-- <tr *ngIf="tickets.length <= 0">
+              <td colspan="7">Request Data Not Found</td> 
+            </tr> -->
+          <tr *ngFor="let ticket of paginatedTickets">
+            <td>{{ ticket.employee_id }}</td>
+            <td>{{ ticket.employee_name }}</td>
+             <td>{{ ticket.created_date | date: 'YYYY-MM-dd'}}</td>
+            <td>{{ ticket.issue || "--"}}</td>
+            <td>{{ ticket.description }}</td>
+            <td [ngClass]="{
+              'status-pending': ticket.approval_status === 'Created',
+              'status-approved': ticket.approval_status === 'Approved',
+              'status-rejected': ticket.approval_status === 'Rejected'
+          }">
+          {{ ticket.approval_status }}
+          </td>
+          <td>{{ ticket.remarks  || "--"}}</td>
+          <td>
+            <button (click)="openConfirmationModal(ticket.ticket_id, 'approve')" data-bs-toggle="modal" data-bs-target="#confirmModal" class="approve-button" [disabled]="ticket.approve">Approve</button>
+            <button  class="cancel-button" (click)="openConfirmationModal(ticket.ticket_id, 'reject')" data-bs-toggle="modal" data-bs-target="#confirmModal" [disabled]="ticket.reject">Reject</button>
+          </td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="d-flex justify-content-end align-items-end flex-wrap gap-3 mt-3">
+         
+        <ngb-pagination
+          [(page)]="page"
+          [pageSize]="pageSize"
+          [collectionSize]="filteredTickets.length"
+          (pageChange)="handlePageChange($event)"
+          [maxSize]="5"
+          [rotate]="true"
+          [boundaryLinks]="true"
+        ></ngb-pagination>
+
+      </div>
+</div>
+      </div>
+      
+
+    </div>
+  </app-card>
+  
+
+<!-- Confirm modal for approve/reject request -->
+<div class="modal fade" id="confirmModal" tabindex="-1" aria-labelledby="confirmModalLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="confirmModalLabel">
+          {{ actionType === 'reject' ? 'Are you sure you want to reject this request?' : 'Are you sure you want to approve this request?' }}
+        </h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <textarea [(ngModel)]="remark" placeholder="Enter your remark here..." rows="3" class="form-control" required></textarea>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">No</button>
+        <button type="button" class="btn" [ngClass]="actionType === 'reject' ? 'btn-danger' : 'btn-success'" (click)="confirmAction()">
+          {{ actionType === 'reject' ? 'Reject' : 'Approve' }}
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+

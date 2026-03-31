@@ -1,0 +1,45 @@
+th, td{
+    align-items: center;
+    text-align: center;
+}
+// .form-control {
+//     width: 225px; 
+//   }
+
+.form-control {
+  width: 100%;
+}
+
+.modal-footer .btn, .bi {
+  cursor: pointer;
+}
+
+
+.d-flex {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Medium and larger devices */
+@media (min-width: 768px) {
+  .d-flex {
+    flex-direction: row;
+  }
+  .search{
+    width: 500px; 
+}
+}
+
+ul {
+  list-style-type: none;
+  padding-left: 20px;
+}
+
+li {
+  margin-top: 5px;
+}
+
+label {
+  cursor: pointer;
+}
+

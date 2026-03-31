@@ -1,0 +1,92 @@
+th, td{
+    align-items: center;
+    text-align: center;
+    font-size: 12px; 
+}
+.form-control {
+    width: 100%;
+  }
+  
+  .d-flex {
+    display: flex;
+    flex-direction: column;
+  }
+  
+  @media (min-width: 768px) {
+    .d-flex {
+      flex-direction: row;
+    }
+    .search{
+        width: 500px; 
+    }
+  }
+
+  .ticket-details {
+    padding: 1em;
+  }
+  
+  .ticket-detail {
+    margin-bottom: 0.5em;
+  }
+
+  .text-bg-success {
+    background-color: #28a745 !important;
+    color: white !important;
+  }
+  
+  .text-bg-primary {
+    background-color: #007bff !important;
+    color: white !important;
+  }
+  
+  .text-bg-warning {
+    background-color: #ffc107 !important;
+    color: white !important;
+  }
+
+  .cursor-pointer {
+    cursor: pointer;
+  }
+
+  .status-pending {
+    color: orange; 
+  }
+  
+  .status-approved {
+    color: #58d8a3; 
+  }
+  
+  .status-rejected {
+    color: red; 
+  }
+
+
+  .custom-modal {
+    max-width: 800px; 
+  }
+  .approval-dialog{
+    max-width: 600px; 
+  }
+
+  
+  .btn-check {
+    display: none; 
+  }
+  
+  .btn-check:checked + .btn {
+    background-color: #0d6efd; 
+    color: white; 
+  }
+  
+  .btn-check:checked + .btn-danger {
+    background-color: #dc3545; 
+    color: white; 
+  }
+  
+//   .radio-label {
+//     cursor: pointer;
+// }
+// .radio-label:hover {
+//   opacity: 0.9; 
+// }
+ 

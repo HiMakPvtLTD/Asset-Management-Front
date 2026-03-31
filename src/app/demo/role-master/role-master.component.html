@@ -1,0 +1,111 @@
+<div class="row">
+    <div class="col-xl-12">
+      <app-card cardTitle="Role Details" [options]="false" blockClass="table-border-style">
+        <div class="d-flex gap-2">
+          <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#exampleModal" (click)="updateRole(0,0,'Add')"><i class="bi bi-plus"></i>Add Role</button>
+          <div>
+            <input type="text" class="form-control search" [(ngModel)]="searchQuery" (input)="filterData()" placeholder="Search...">
+        </div>
+        </div>
+       
+        <div class="table-responsive">
+          <table class="table table-striped">
+            <thead>
+              <tr>
+                <th (click)="sortData('id')">ID{{getSortIcon('id')}}</th>
+                <th (click)="sortData('role')">Role{{getSortIcon('role')}}</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let role of filteredData.slice((page - 1) * pageSize, (page - 1) * pageSize + pageSize)">
+                <td>{{role.id}}</td>
+                <td>{{role.role}}</td>
+               
+                <td>
+                  <i class="bi bi-pencil-square text-primary fw-bold" data-bs-toggle="modal" data-bs-target="#exampleModal" (click)="updateRole(role.id, role, 'Update')"></i>&nbsp;
+                 
+                  <i class="bi bi-trash text-danger fw-bold" (click)="deleteRole(role.id)"></i>
+                </td>
+                
+              </tr>
+            </tbody>
+          </table>
+          <ngb-pagination
+              [collectionSize]="filteredData.length"
+              [(page)]="page"
+              [pageSize]="pageSize"
+              (pageChange)="onPageChange($event)"
+              class="d-flex justify-content-end pagination-rounded-flat pagination-success"
+            >
+          </ngb-pagination>
+        </div>
+      </app-card>
+    </div>
+  </div>
+  
+  <div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h1 class="modal-title fs-5" id="exampleModalLabel">Add New Role</h1>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <form [formGroup]="roleForm" (ngSubmit)="onSubmit()">
+          <div class="modal-body">
+            <div class="row mb-2">
+              <div class="col-12 col-md-12 mb-2 mb-md-0">
+                <label for="role">Role Name:</label>
+                <input id="role" formControlName="role" class="form-control">
+                <div *ngIf="role?.invalid && role?.touched" class="error-message">
+                  Role is required.
+                </div>
+              </div>
+             
+            </div>
+           
+            <!-- Navigation Item List -->
+            <ul>
+              <li *ngFor="let item of navData">
+                <div>
+                  <label>
+                    <input
+                      type="checkbox"
+                      [value]="item.mainmenu_id"
+                      [checked]="item.checked"
+                      (change)="onSelect($event, item)"
+                    />
+                    {{ item.title }}
+                  </label>
+                </div>
+                <ul *ngIf="item.children && item.children.length">
+                  <ng-container *ngFor="let childGroup of item.children">
+                    <li *ngFor="let child of childGroup">
+                      <div>
+                        <label>
+                          <input
+                            type="checkbox"
+                            [value]="child.submenu_id"
+                            [checked]="child.checked"
+                            (change)="onSelect($event, child)"
+                          />
+                          {{ child.submenu }}
+                        </label>
+                      </div>
+                    </li>
+                  </ng-container>
+                </ul>
+              </li>
+            </ul>
+            
+            <div class="modal-footer">
+              <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+              <button type="submit" class="btn btn-primary" [disabled]="roleForm.invalid" data-bs-dismiss="modal">Save</button>
+            </div>
+          </div>
+        </form>
+        
+      </div>
+    </div>
+  </div>
+  

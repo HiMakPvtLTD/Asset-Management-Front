@@ -1,0 +1,133 @@
+<div class="row">
+    <div class="col-xl-12">
+      <app-card cardTitle="Navigation Details" [options]="false" blockClass="table-border-style">
+        <div class="d-flex gap-2">
+          <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#exampleModal"><i class="bi bi-plus"></i>Add New Navigation</button>
+          <!-- <div>
+            <input type="text" class="form-control search" [(ngModel)]="searchQuery" (input)="filterData()" placeholder="Search...">
+        </div> -->
+        </div>
+       
+       
+      </app-card>
+    </div>
+  </div>
+  
+  <div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h1 class="modal-title fs-5" id="exampleModalLabel">Add New Nav Page</h1>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+        <form [formGroup]="navigationForm" (ngSubmit)="onSubmit()">
+
+      <div class="row mb-2">
+        <div class="col-12 col-md-6 mb-2 mb-md-0">
+            <label for="type">Select Type:</label>
+            <select id="type" formControlName="type" class="form-control" (change)="onTypeChange($event)">
+              <option value="group">Group</option>
+              <option value="item">Main Menu Item</option>
+              <option value="submenu">Submenu Item</option>
+            </select>
+          </div>
+        
+          <div class="col-12 col-md-6 mb-2 mb-md-0" *ngIf="showTitleControl">
+            <label for="title">Title:</label>
+            <input type="text" id="title" formControlName="title" class="form-control">
+          </div>
+        </div>
+        <div class="row mb-2">
+          <div class="col-12 col-md-6 mb-2 mb-md-0" *ngIf="showUrlIconControls">
+            <label for="url">URL:</label>
+            <input type="text" id="url" formControlName="url" class="form-control">
+          </div>
+        
+          <div class="col-12 col-md-6 mb-2 mb-md-0" *ngIf="showUrlIconControls">
+            <label for="icon">Icon:</label>
+            <input type="text" id="icon" formControlName="icon" class="form-control">
+          </div>
+        </div>
+        <div class="row mb-2">
+          <div class="col-12 col-md-6 mb-2 mb-md-0" *ngIf="showMainMenuControl">
+            <label for="menu">Select Main Menu:</label>
+            <select id="menu" formControlName="mainMenuId" class="form-control">
+              <option *ngFor="let menu of mainMenus" [value]="menu.id">{{ menu.title }}</option>
+            </select>
+          </div>
+        </div>
+        <div class="row mb-2">
+          <div class="col-12 col-md-6 mb-2 mb-md-0" *ngIf="showGroupControl">
+            <label for="menu">Select Group:</label>
+            <select id="menu" formControlName="mainMenuId" class="form-control">
+              <option *ngFor="let menu of groupdata" [value]="menu.id">{{ menu.title }}</option>
+            </select>
+          </div>
+        </div>
+        <div class="row mb-2">
+          <div class="col-12 col-md-6 mb-2 mb-md-0" *ngIf="showGroupControl">
+            <label for="menu">Need SubMenu:</label>
+            <input type="checkbox" class="form-check-input" (change)="onchange($event)"  />
+            <!-- <select id="menu" formControlName="mainMenuId" class="form-control">
+              <option *ngFor="let menu of groupdata" [value]="menu.id">{{ menu.title }}</option>
+            </select> -->
+          </div>
+        </div>
+        
+          <button type="submit" class="btn btn-primary">Create Navigation Item</button>
+        </form>
+        
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <!-- <form [formGroup]="pageForm" (ngSubmit)="onSubmit()">
+    <div class="modal-body">
+      <div class="row mb-2">
+        <div class="col-12 col-md-6 mb-2 mb-md-0">
+          <label for="title">Title Name:</label>
+          <input id="title" formControlName="title" class="form-control">
+          
+        </div>
+        <div class="col-12 col-md-6 mb-2 mb-md-0">
+          <label for="type">Type:</label>
+          <select id="type" formControlName="type" class="form-control" (change)="onTypeChange($event)">
+            <option value="" disabled>Select Type</option>
+            <option *ngFor="let type of typeData" [value]="type">{{ type }}</option>
+          </select>
+          <div *ngIf="type?.invalid && type?.touched" class="error-message">
+            Type is required.
+          </div>
+        </div>
+        <div class="col-12 col-md-6 mb-2 mb-md-0" *ngIf="isgroup">
+          <label for="title">Group List</label>
+          <select id="type"  class="form-control" formControlName="group">
+            <option value="" disabled>Select Group</option>
+            <option *ngFor="let type of groupData" [value]="type.id">{{ type.title }}</option>
+          </select>
+          
+        </div>
+        <div class="col-12 col-md-6 mb-2 mb-md-0" *ngIf="isall">
+          <label for="title">All List</label>
+          <select id="type"  class="form-control" formControlName="all">
+            <option value="" disabled>Select</option>
+            <option *ngFor="let type of alldata" [value]="type.id">{{ type.title}}-{{type.type}}</option>
+          </select>
+          
+        </div>
+        <div class="col-12 col-md-6 mb-2 mb-md-0">
+          <label for="url">URL:</label>
+          <input id="title" formControlName="url" class="form-control">
+          
+        </div>
+        
+      </div>
+      
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+        <button type="submit" class="btn btn-primary" [disabled]="pageForm.invalid" data-bs-dismiss="modal">Save</button>
+      </div>
+    </div>
+  </form> -->

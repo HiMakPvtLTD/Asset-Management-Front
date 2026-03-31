@@ -1,0 +1,26 @@
+th, td{
+    align-items: center;
+    text-align: center;
+}
+// .form-control {
+//     width: 225px; 
+//   }
+
+.form-control {
+  width: 100%;
+}
+
+.d-flex {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Medium and larger devices */
+@media (min-width: 768px) {
+  .d-flex {
+    flex-direction: row;
+  }
+  .search{
+    width: 500px; 
+}
+}

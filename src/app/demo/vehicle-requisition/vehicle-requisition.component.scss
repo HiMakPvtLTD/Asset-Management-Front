@@ -1,0 +1,44 @@
+
+tr, td {
+  text-align: center;
+  font-size: 13px;
+}
+
+.search{
+  width: 500px; 
+}
+.custom-modal{
+  max-width: 45vw; 
+  width: 100%;
+}
+
+
+@media only screen and (max-width: 768px) {
+  .custom-modal{
+    max-width: 96vw; 
+    width: 100%;
+}
+.d-flex {
+  display: flex;
+  flex-direction: column;
+}
+.search{
+  width: 100%; 
+}
+}
+
+
+.search-container {
+  position: relative;
+  width: 300px; /* Adjust width as needed */
+}
+
+
+.dropdown-menu {
+  padding: 0;
+  max-height: 300px; 
+  overflow-y: auto;
+  background-color: white; 
+  // width: 100%;
+   max-width: 50vw;
+}

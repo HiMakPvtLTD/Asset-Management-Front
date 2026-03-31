@@ -1,0 +1,86 @@
+<div class="main-container">
+  <div class="row">
+      <div class="col-md-4 col-xl-3">
+          <div class="card bg-c-blue order-card">
+              <div class="card-body">
+                  <h6 class="mb-3">Total Assets</h6>
+                  <h2 class="text-end"><i class="fa fa-boxes float-start"></i><span>{{totalAssetCount}}</span></h2>
+                  <!-- <p class="mb-0">Completed Orders <span class="float-end">351</span></p> -->
+                </div>
+          </div>
+      </div>
+
+      <div class="col-md-4 col-xl-3">
+        <div class="card bg-c-green order-card">
+            <div class="card-body">
+                <h6 class="mb-3">Idle Assets</h6>
+                <h2 class="text-end"><i class="fa fa-box-open float-start"></i><span>{{idleAssetCount}}</span></h2>
+                <!-- <p class="mb-0">Completed Orders <span class="float-end">351</span></p> -->
+              </div>
+        </div>
+    </div>
+
+      <div class="col-md-4 col-xl-3">
+          <div class="card bg-c-yellow order-card">
+              <div class="card-body">
+                  <h6 class="mb-3">Assigned Assets</h6>
+                  <h2 class="text-end"><i class="fa fa-tasks float-start"></i><span>{{assignAssetCount}}</span></h2>
+                  <!-- <p class="mb-0">Completed Orders <span class="float-end">351</span></p> -->
+                </div>
+          </div>
+      </div>
+
+      <div class="col-md-4 col-xl-3">
+          <div class="card bg-c-pink order-card">
+              <div class="card-body">
+                  <h6 class="mb-3">Scrap Assets</h6>
+                  <h2 class="text-end"><i class="fa fa-recycle float-start"></i><span>{{scrapAssetCount}}</span></h2>
+                 <!-- <p class="mb-0">Completed Orders <span class="float-end">351</span></p> -->
+              </div>
+          </div>
+      </div>
+  </div>
+<!-- </div> -->
+
+<div class="row">
+  <div class="col-xl-12">
+    <app-card cardTitle="Type Wise Assets" [options]="false" blockClass="table-border-style">
+      <div class="table-responsive table-container">
+      <table class="table table-striped">
+        <thead>
+          <tr>
+            <th>Type</th>
+            <th>Image</th>
+            <th>Assigned</th>
+            <th>Idle</th>
+            <th>Scrap</th>
+            <th>Total</th>
+          </tr>
+        </thead>
+        <tbody>
+          <!-- <tr *ngFor="let type of assetTypes">
+            <td>{{ type | titlecase }}</td>
+            <td><img [src]="getImageUrl(type)" alt="{{ type }}" class="asset-image"></td>
+            <td>{{ assignAssetCountsByType[type] || 0 }}</td>
+            <td>{{ idleAssetCountsByType[type] || 0 }}</td>
+            <td>{{ scrapAssetCountsByType[type] || 0 }}</td>
+            <td>{{ totalAssetCountsByType[type] || 0 }}</td>
+          </tr> -->
+
+          <tr *ngFor="let data of alldashcount">
+            <td>{{ data.type_name | titlecase }}</td>
+            <td><img [src]="getImageUrl(data.type_name)" alt="{{ data.type_name }}" class="asset-image"></td>
+            <td>{{ data.assign || 0 }}</td>
+            <td>{{ data.idle || 0 }}</td>
+            <td>{{ data.scrap || 0 }}</td>
+            <td>{{ data.total || 0 }}</td>
+          </tr>
+         
+        </tbody>
+      </table>
+      </div>
+    </app-card>
+  </div>
+  </div>
+  </div>
+

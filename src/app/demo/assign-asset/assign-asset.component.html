@@ -1,0 +1,508 @@
+<div class="row">
+    <div class="col-xl-12">
+      <app-card cardTitle="Asset Assign Details" [options]="false" blockClass="table-border-style">
+        <ng-template card-header-right>
+          <button type="button" class="btn btn-primary">Add Asset</button>
+        </ng-template>
+        <hr style="margin-top: -12px;">
+       
+        <div class="row d-flex">
+         
+            <form [formGroup]="assignForm" (ngSubmit)="submitAssignment('Add')">
+              <div class="row mb-2">
+                <div class="col-12 col-md-8 mb-2">
+                  <div class="row mb-2">
+                    <div class="col-12 col-md-6 mb-2">
+                      <div class="dropdown employee-dropdown" [ngClass]="{ 'show': employeeDropdownOpen }">
+                        <label for="firstname">Employee Name:</label>
+                        <input
+                          type="text"
+                          formControlName="selectedEmployee"
+                          (focus)="toggleEmployeeDropdown(true)"
+                          (input)="onSearchEmployeeValue($event)"
+                          class="form-control form-control-sm dropdown-toggle"
+                          id="employeeDropdownMenuButton"
+                          aria-expanded="false"
+                          placeholder="Search employee for assign any asset"
+                          autocomplete="off"
+                        />
+                        <ul class="dropdown-menu" aria-labelledby="employeeDropdownMenuButton" [ngClass]="{ 'show': employeeDropdownOpen && inputFocused}">
+                          <li *ngFor="let option of filteredEmployeeOptions">
+                            <a class="dropdown-item" (click)="onSelectEmployeeValue(option)">
+                              {{ option.firstname }}
+                            </a>
+                          </li>
+                        </ul>
+                      </div>
+                    </div>
+                    <div class="col-12 col-md-6 mb-2" >
+                      <div class="dropdown asset-dropdown" [ngClass]="{ 'show': assetDropdownOpen }">
+                          <label for="type">Asset Name:</label>
+                          <input
+                              type="text"
+                              formControlName="selectedAsset"
+                              (focus)="toggleAssetDropdown(true)"
+                              (input)="onSearchAssetValue($event)"
+                              class="form-control form-control-sm dropdown-toggle cursor-pointer"
+                              id="assetDropdownMenuButton"
+                              aria-expanded="false"
+                              placeholder="Search asset"
+                              autocomplete="off"
+                              required
+                          />
+                       
+                          <ul class="dropdown-menu" aria-labelledby="assetDropdownMenuButton" [ngClass]="{ 'show': assetDropdownOpen && inputFocused }">
+                            <li *ngIf="filteredAssetOptions.length === 0" class="dropdown-item">
+                                No Asset found in Idle
+                            </li>
+                            <li *ngIf="filteredAssetOptions.length > 0" class="dropdown-item p-0">
+                                <div class="table-responsive dropdown-table-container">
+                                    <table class="table table-hover table-bordered">
+                                        <thead class="thead-light">
+                                            <tr>
+                                                <th>Type</th>
+                                                <th>Modal No</th>
+                                                <th>Item Serial No</th>
+                                                <th>Service Tag no.</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr *ngFor="let option of filteredAssetOptions" (click)="onSelectAssetValue(option)">
+                                                <td>{{ option.type }}</td>
+                                                <td>{{ option.modalno }}</td>
+                                                <td>{{ option.itemserialno }}</td>
+                                                <td>{{ option.servicetypeno }}</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </li>
+                        </ul>
+                      </div>
+                  </div>
+                  </div>
+              
+                  <div class="row mb-2 align-items-end d-flex">
+                    <div class="col-12 col-md-12 mb-2">
+                      <label for="remark">Remark:</label>
+                      <input id="remark" formControlName="remark" class="form-control form-control-sm" autocomplete="off">
+                    </div>
+                  </div>
+                 
+                
+                  <div class="row mb-2 align-items-end d-flex">
+                    <div class="col-12 col-md-6 mb-2 d-flex mt-2">
+                      <label class="me-2 fw-bold">Assign Type:</label>
+                      <div class="form-check me-3">
+                        <input 
+                          type="radio" 
+                          id="permanentAssign" 
+                          value="Permanent" 
+                          (change)="onAssignmentTypeChange($event, 'Permanent')" 
+                          class="form-check-input"
+                          [checked]="assignmentType === 'Permanent'"
+                        />
+                        <label for="permanentAssign" class="form-check-label">Permanent</label>
+                      </div>
+                      <div class="form-check">
+                        <input 
+                          type="radio" 
+                          id="temporaryAssign" 
+                          value="Temporary" 
+                          (change)="onAssignmentTypeChange($event, 'Temporary')" 
+                          class="form-check-input"
+                          [checked]="assignmentType === 'Temporary'"
+                        />
+                        <label for="temporaryAssign" class="form-check-label">Temporary</label>
+                      </div>
+                    </div>
+                    <div class="col-12 col-md-6 mb-2 d-flex" *ngIf="assignmentType === 'Temporary'">
+                      <label for="returnDate" class="fw-bold text-nowrap mt-xl-1 ms-1 me-1">Return Date:</label>
+                      <input type="date" id="returnDate" formControlName="returnDate" class="form-control">
+                     </div>
+                  </div>
+                  
+                  <!-- <div class="container">
+                    <div class="row mb-2">
+                      <div class="col-12 mb-2 d-flex flex-column flex-md-row align-items-center">
+                        <div class="col-12 col-md-6 d-flex align-items-center mb-2 mb-md-0">
+                          <label class="me-2 fw-bold">Assign Type:</label>
+                          <div class="form-check me-3">
+                            <input 
+                              type="radio" 
+                              id="permanentAssign" 
+                              value="Permanent" 
+                              (change)="onAssignmentTypeChange($event, 'Permanent')" 
+                              class="form-check-input"
+                              [checked]="assignmentType === 'Permanent'"
+                            />
+                            <label for="permanentAssign" class="form-check-label">Permanent</label>
+                          </div>
+                          <div class="form-check">
+                            <input 
+                              type="radio" 
+                              id="temporaryAssign" 
+                              value="Temporary" 
+                              (change)="onAssignmentTypeChange($event, 'Temporary')" 
+                              class="form-check-input"
+                              [checked]="assignmentType === 'Temporary'"
+                            />
+                            <label for="temporaryAssign" class="form-check-label">Temporary</label>
+                          </div>
+                        </div>
+                  
+                        <div class="col-12 col-md-6 d-flex align-items-center mt-2 mt-md-0" *ngIf="assignmentType === 'Temporary'">
+                          <label for="returnDate" class="fw-bold me-2">Return Date:</label>
+                          <input type="date" id="returnDate" formControlName="returnDate" class="form-control">
+                        </div>
+                      </div>
+                    </div>
+                  </div> -->
+                  
+                </div>
+              
+                <div class="col-12 col-md-4 empDetail">
+                  <div class="d-flex justify-content-between align-items-center mb-2">
+                    <div>
+                      <b>Employee Name: </b>
+                      <span class="badge bg-primary">{{ empName }}</span>
+                    </div>
+                    <button type="button" ngbTooltip="Add New Asset" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#assetModal">+</button>
+                  </div>
+                  <div class="mb-2">
+                    <b>Department: </b>
+                    <span class="badge bg-primary">{{ departmentName }}</span>
+                  </div>
+                  <div>
+                    <b>Employee Code: </b>
+                    <span class="badge bg-primary">{{ empCode }}</span>
+                  </div>
+                  <div class="mt-1">
+                    <b>Total Assets : </b>
+                    <span class="fw-bold">{{ assignAssetData.length }}</span>
+                  </div>
+
+                  
+                  <div class="col-12 col-md-4 mb-2 assignButton">
+                    <button type="submit" class="btn btn-primary w-100" >Assign</button>
+                  </div>
+                </div>
+              </div>
+            </form>
+        </div>
+        
+                     <div class="d-flex justify-content-center" *ngIf="noassetsFlg">
+          <h4 class="text-danger">No Assets Found</h4>
+       </div>
+
+       <div *ngIf="assignAssetData.length>0">
+         <div class="d-flex">
+          <h6 class="mt-2"> Assigned Items List</h6>
+          
+     
+
+          <button  class="btn btn-success ms-auto" ><i class="bi bi-filetype-xlsx fs-6" (click)="downloadExcel()" ></i></button>
+        </div>
+
+      <hr>
+          <div class="table-responsive mt-1 " style="max-height: 400px; overflow-y: auto;" >
+            <!-- <hr> -->
+            <table class="table table-striped">
+              <thead class="sticky-top bg-light">
+                <tr>
+                  <th>Asset Code</th>
+                  <th>Devicename</th>
+                  <th>Type</th>
+                  <th>Model No.</th>
+                  <th>Serial No.</th>
+                  <th>Service Tag No.</th>
+                  <!-- <th>Device IP</th>
+                  <th>Device Mac</th> -->
+                  <th>Assign Date</th>
+                  <th> Return Date (Temporary Assign)</th>
+                  <th>Remark</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr *ngFor="let item of assignAssetData">
+                  <td>{{item.asset_code}}</td>
+                  <td>{{item.devicename}}</td>
+                  <td>{{item.type}}</td>
+                  <td>{{item.modalno}}</td>
+                  <td>{{item.itemserialno || '--'}}</td>
+                  <td>{{item.servicetypeno || '--'}}</td>
+                  <!-- <td>{{item.asm_deviceip || '--'}}</td>
+                  <td>{{item.asm_devicemac || '--'}}</td> -->
+                  <td>{{item.assign_date  }}
+                  <td> {{ item.returnDate ? (item.returnDate ) : '--' }}</td>
+                  <td>{{item.asm_remark}}</td>
+                  <td>{{item.status}}</td>
+                  
+                  <td class="text-center">
+                    <div class="action-buttons">
+                      <i class="bi bi-eye text-primary fw-bold cursor-pointer fs-6" data-bs-toggle="modal" ngbTooltip="View Details" data-bs-target="#viewModal" (click)="openUpdatePopup(item)"></i>
+                      <i class="bi bi-pencil-square text-primary fw-bold fs-6 cursor-pointer" data-bs-toggle="modal" data-bs-target="#updateModal" (click)="openUpdatePopup(item)"></i>
+                      <button class="btn btn-warning btn-sm small-button" data-bs-toggle="modal" ngbTooltip="De Assign Asset" data-bs-target="#exampleModal" (click)="openDeassignPopup(item)">Deassign</button>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+            <!-- <ngb-pagination [collectionSize]="50" [pageSize]="10" [maxSize]="5" [rotate]="true" [(page)]="page" [boundaryLinks]="true" aria-label="Default pagination" class="d-flex justify-content-end pagination-rounded-flat pagination-success"></ngb-pagination> -->
+          </div>
+       </div>
+       
+      </app-card>
+    </div>
+</div>
+
+<!-- Update Model -->
+<div class="modal fade" id="updateModal" #updateModal tabindex="-1"  aria-labelledby="updateModalLabel" aria-hidden="true" >
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h1 class="modal-title fs-5" id="updateModalLabel">Update Assign Details</h1>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <form [formGroup]="assignForm" (ngSubmit)="submitAssignment('Update')">
+          <div class="modal-body">
+            <div class="row mb-2">
+                    <div class="col-12 col-md-6 mb-2">
+                      <label for="device_ip">Device IP:</label>
+                      <input id="device_ip" formControlName="device_ip" class="form-control form-control-sm">
+                    </div>
+                    <div class="col-12 col-md-6 mb-2">
+                      <label for="device_mac">Device MAC:</label>
+                      <input id="device_mac" formControlName="device_mac" class="form-control form-control-sm">
+                    </div>
+                  </div>
+              
+                  <div class="row mb-2">
+                    <div class="col-12 col-md-6 mb-2">
+                      <label for="wifi_ip">Wi-Fi IP:</label>
+                      <input id="wifi_ip" formControlName="wifi_ip" class="form-control form-control-sm">
+                    </div>
+                    <div class="col-12 col-md-6 mb-2">
+                      <label for="wifi_mac">Wi-Fi MAC:</label>
+                      <input id="wifi_mac" formControlName="wifi_mac" class="form-control form-control-sm">
+                    </div>
+                  </div>
+                  <div class="row mb-2">
+                    <div class="col-12 col-md-6 mb-2">
+                      <label for="remark">Remark:</label>
+                      <input id="remark" formControlName="remark" class="form-control form-control-sm" autocomplete="off">
+                    </div>
+                    <div class="col-12 col-md-6 mb-2" *ngIf="assignmentType === 'Temporary'">
+                      <label for="returnDate">Return Date:</label>
+                      <input type="date" id="returnDate" formControlName="returnDate" class="form-control form-control-sm" autocomplete="off">
+                    </div>
+                  </div>
+          </div>
+          <div class="modal-footer">
+              <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+              <button type="submit" class="btn btn-primary">Update</button>
+          </div>
+        </form>
+
+    </div>
+  </div>
+</div>
+
+<!-- De assign confirmation model -->
+<div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h1 class="modal-title fs-5" id="exampleModalLabel">Confirm Deassignment</h1>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+          <div class="modal-body">
+            <p>Are you sure you want to deassign this asset?</p>
+          </div>
+          <div class="modal-footer">
+              <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">No</button>
+              <button type="submit" class="btn btn-primary"  data-bs-dismiss="modal" (click)="confirmDeassign()">Yes</button>
+          </div>
+    </div>
+  </div>
+</div>
+
+<!-- View Details Model -->
+<div class="modal fade" id="viewModal" tabindex="-1" aria-labelledby="viewModalLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h1 class="modal-title fs-5" id="viewModalLabel">View Assets Details</h1>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+
+      <div class="modal-body" *ngIf="currentItem">
+        <table class="table table-bordered">
+          <tbody>
+            <!-- <tr>
+              <td><strong>ID:</strong></td>
+              <td>{{ currentItem.id }}</td>
+            </tr> -->
+            <tr>
+              <td><strong>Device Name:</strong></td>
+              <td>{{ currentItem.devicename }}</td>
+            </tr>
+            <tr>
+              <td><strong>Device Type:</strong></td>
+              <td>{{ currentItem.type }}</td>
+            </tr>
+            <tr>
+              <td><strong>Device IP:</strong></td>
+              <td>{{ currentItem.device_ip || '--'}}</td>
+            </tr>
+            <tr>
+              <td><strong>Device MAC:</strong></td>
+              <td>{{ currentItem.device_mac || '--'}}</td>
+            </tr>
+            <tr>
+              <td><strong>WiFi IP:</strong></td>
+              <td>{{ currentItem.wifi_ip || '--'}}</td>
+            </tr>
+            <tr>
+              <td><strong>WiFi MAC:</strong></td>
+              <td>{{ currentItem.wifi_mac || '--' }}</td>
+            </tr>
+            <tr>
+              <td><strong>Assign Date:</strong></td>
+              <td>{{ currentItem.assign_date | date:'dd/MM/yyyy'}}</td>
+            </tr>
+            <!-- <tr>
+              <td><strong>Updated Date:</strong></td>
+              <td>{{ currentItem.updated_date }}</td>
+            </tr> -->
+          </tbody>
+        </table>
+      </div>
+      
+          <!-- <div class="modal-footer">
+              <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancle</button>
+              <button type="submit" class="btn btn-primary"  data-bs-dismiss="modal">Update</button>
+          </div> -->
+
+    </div>
+  </div>
+</div>
+
+<!-- Add Asset Modal -->
+<div class="modal fade" id="assetModal" tabindex="-1" aria-labelledby="assetModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-lg modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="assetModalLabel">Create or Find Assets</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+
+      <div class="modal-body mbody overflow-auto" style="max-height: 500px;">
+        <!-- Search Section -->
+        <div class="mb-3">
+          <label for="searchTerm" class="form-label">Search Assets:</label>
+          <input 
+            id="searchTerm" 
+            [(ngModel)]="searchTerm" 
+            (ngModelChange)="onSearchTermChange()" 
+            class="form-control" 
+            placeholder="Enter serial number, model number, etc." 
+            autocomplete="off">
+          <p *ngIf="searchResultsMessage" class="text-danger mt-2">{{ searchResultsMessage }}</p>
+        </div>
+
+        <!-- Search Results List -->
+        <div *ngIf="!isCreatingAsset && filteredAssets.length > 0">
+          <div class="list-group">
+            <a *ngFor="let asset of filteredAssets" class="list-group-item list-group-item-action">
+              <h6 class="mb-1">{{ asset.type }}</h6>
+              <p class="mb-1">Type: {{ asset.devicename }}</p>
+              <p class="mb-1">Model No: {{ asset.modalno }}</p>
+              <p class="mb-1">Serial No: {{ asset.itemserialno }}</p>
+              <p class="mb-1">Service Tag No: {{ asset.servicetypeno }}</p>
+              <span class="badge" 
+                    [ngClass]="{
+                      'bg-success': asset.status === 'Idle',
+                      'bg-danger': asset.status === 'Assign',
+                      'bg-secondary': asset.status === 'Scrap'
+                    }">
+                {{ asset.status }}
+              </span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Create Asset Form -->
+        <form [formGroup]="assetForm" (ngSubmit)="onAssetSubmit()" *ngIf="isCreatingAsset">
+          <div class="row g-3">
+            <div class="col-md-6">
+              <label for="type">Type:</label>
+              <select id="type" formControlName="type" class="form-control">
+                <option value="" disabled>Select Type</option>
+                <option *ngFor="let type of typeData" [value]="type.id">{{ type.type_name }}</option>
+              </select>
+              <div *ngIf="type?.invalid && type?.touched" class="text-danger">
+                Type is required.
+              </div>
+            </div>
+
+            <div class="col-md-6">
+              <label for="devicename">Device Name:</label>
+              <input id="devicename" formControlName="devicename" class="form-control" autocomplete="off">
+              <div *ngIf="devicename?.invalid && devicename?.touched" class="text-danger">
+                Device Name is required.
+              </div>
+            </div>
+
+            <div class="col-md-6">
+              <label for="modalno">Modal No:</label>
+              <input id="modalno" formControlName="modalno" class="form-control" autocomplete="off">
+              <div *ngIf="modalno?.invalid && modalno?.touched" class="text-danger">
+                Modal No is required.
+              </div>
+            </div>
+
+            <div class="col-md-6">
+              <label for="itemserialno">Item Serial No:</label>
+              <input id="itemserialno" formControlName="itemserialno" class="form-control" autocomplete="off">
+              <div *ngIf="itemserialno?.invalid && itemserialno?.touched" class="text-danger">
+                Item Serial No is required.
+              </div>
+            </div>
+
+            <div class="col-md-6">
+              <label for="servicetypeno">Service Tag No:</label>
+              <input id="servicetypeno" formControlName="servicetypeno" class="form-control" autocomplete="off">
+              <div *ngIf="servicetypeno?.invalid && servicetypeno?.touched" class="text-danger">
+                Service Tag No is required.
+              </div>
+            </div>
+
+            <div class="col-md-6">
+              <label for="purchase_date">Purchase Date:</label>
+              <input type="date" id="purchase_date" formControlName="purchase_date" class="form-control">
+              <div *ngIf="assetForm.get('purchase_date')?.invalid && assetForm.get('purchase_date')?.touched" class="text-danger">
+                Purchase Date is required.
+              </div>
+            </div>
+
+            <div class="col-md-6">
+              <label for="remark">Remark:</label>
+              <input id="remark" formControlName="remark" class="form-control" autocomplete="off">
+              <div *ngIf="remark?.invalid && remark?.touched" class="text-danger">
+                Remark is required.
+              </div>
+            </div>
+          </div>
+
+          <div class="modal-footer justify-content-end pt-4">
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+            <button type="submit" class="btn btn-primary" [disabled]="assetForm.invalid" data-bs-dismiss="modal">Create</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>

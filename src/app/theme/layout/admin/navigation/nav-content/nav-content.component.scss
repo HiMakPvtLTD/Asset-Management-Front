@@ -1,0 +1,56 @@
+.sidebar-wrapper {
+  position: relative;
+  height: 100vh;
+  width: 240px; /* match sidebar width */
+  display: flex;
+  flex-direction: column;
+  background-color: #fff; /* your sidebar background */
+}
+
+/* Scrollable section */
+.ng-scrollbar {
+  flex: 1 1 auto;
+  overflow-y: auto;
+}
+
+/* Fixed logo container */
+.dv-last {
+  position: absolute;
+  bottom: 50px;
+  left: 0;
+  width: 100%;
+  text-align: center;
+  background-color: #fff; /* same as sidebar */
+  border-top: 1px solid #eee;
+  padding: 10px 0;                                                            
+  z-index: 10;
+}
+
+/* Logo image */
+.company-logo-img {
+  max-width: 120px;
+  height: auto;
+  transition: all 0.3s ease;
+}
+
+/* Responsive adjustments */
+@media (max-width: 992px) {
+  .sidebar-wrapper {
+    width: 200px;
+  }
+  .company-logo-img {
+    max-width: 100px;
+  }
+}
+
+@media (max-width: 768px) {
+  .sidebar-wrapper {
+    width: 100%;
+  }
+  .dv-last {
+    bottom: 0;
+  }
+  .company-logo-img {
+    max-width: 80px;
+  }
+}

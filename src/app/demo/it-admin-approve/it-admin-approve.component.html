@@ -1,0 +1,227 @@
+
+  <div class="row">
+    <div class="col-xl-12">
+      <app-card cardTitle="Tickets Details" [options]="false" blockClass="table-border-style">
+        <div class="d-flex gap-2">
+          <div>
+            <input type="text" class="form-control search" [(ngModel)]="searchQuery" (input)="filterData()" placeholder="Search...">
+        </div>
+        <!-- <img src="../../../assets/images/xlsx.png" height="20px" width="20px" class="ms-auto"/> -->
+        <button (click)="downloadExcel()" class="btn btn-success ms-auto"><i class="bi bi-filetype-xlsx fs-6"></i></button>
+        </div>
+        <div>
+          <div class="text-center mt-3" *ngIf="paginatedFilteredData.length<=0">
+              <h6>No Data Found</h6>
+            </div>
+            <div class="table-responsive mt-2" *ngIf="paginatedFilteredData.length>0">
+            <table class="table table-striped">
+              <thead>
+                <tr>
+                  <th (click)="sortData('id')">ID{{getSortIcon('id')}}</th>
+                  <th (click)="sortData('firstname')">Raised Name{{getSortIcon('firstname')}}</th>
+                  <th (click)="sortData('type')">Asset Type{{getSortIcon('type')}}</th>
+                  <th (click)="sortData('status')">Status {{getSortIcon('status')}}</th>
+                  <th (click)="sortData('update_date')">Status Date {{getSortIcon('update_date')}}</th>
+                  <th (click)="sortData('running_stage')">Stage {{getSortIcon('running_stage')}}</th>
+                  <th (click)="sortData('approval_status')">Status {{getSortIcon('approval_status')}}</th>
+                  <th (click)="sortData('assign_to')">Assign To {{getSortIcon('assign_to')}}</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody>
+                <ng-container *ngFor="let ticket of paginatedFilteredData">
+                  <tr *ngIf="ticket.running_stage !== 'IT-Admin' && ticket.status == 'Open'" >
+                    <td>{{ ticket.id }}</td>
+                    <td>{{ ticket.firstname }}</td>
+                    <td>{{ ticket.type || '--'}}</td>
+                    <!-- <td>{{ ticket.modalno || '--'}}</td>
+                    <td>{{ ticket.itemserialno || '--'}}</td> -->
+                    
+                    <td>
+                      <span [ngClass]="{
+                        'badge rounded-pill': true,
+                        'text-bg-success': ticket.status.trim().toLowerCase() === 'closed',
+                        'text-bg-primary': ticket.status.trim().toLowerCase() === 'open',
+                        'text-bg-warning text-dark': ticket.status.trim().toLowerCase() === 'in progress'
+                      }" [style.backgroundColor]="getBackgroundColor(ticket.status)">
+                        {{ ticket.status }}
+                      </span>
+                    </td>
+                    <td>{{ ticket.update_date ? (ticket.update_date | date: 'dd MMM yyyy, h:mm a') : '--' }}</td>
+                    <td>{{ ticket.running_stage }}</td>
+                    <td [ngClass]="{
+                      'status-pending': ticket.approval_status === 'Pending',
+                      'status-approved': ticket.approval_status === 'Approved',
+                      'status-rejected': ticket.approval_status === 'Rejected'
+                      }">
+                      {{ ticket.approval_status }}
+                  </td>
+                    <td>{{ ticket.assign_to || '--'}}</td>
+                    <td>
+                     <i class="bi bi-eye text-primary cursor-pointer fs-6" data-bs-toggle="modal" ngbTooltip="View More Details" data-bs-target="#approvalModal" (click)="openUpdatePopup(ticket.id,ticket)"></i>
+                      <!-- <i class="bi bi-trash text-danger fw-bold cursor-pointer fs-6" (click)="deleteTicket(ticket.id)"></i> -->
+                <!-- <i class="bi bi-x-circle-fill text-danger cursor-pointer " ngbTooltip="Click To Reject Request" (click)="openConfirmationModal(ticket.id)" data-bs-toggle="modal" data-bs-target="#confirmModal"></i> -->
+                    </td>
+                </tr>
+                <tr *ngIf="paginatedFilteredData.length <= 0;">
+                  <td colspan="9" class="text-center">
+                    No pending approval tickets form IT-Admin.
+                  </td>
+                </tr>
+                </ng-container>
+               
+              </tbody>
+            </table>
+          <div class="d-flex justify-content-end align-items-center gap-3">
+            <span>Items Per Page {{(page - 1) * this.pageSize + 1}} - {{(page) * this.pageSize > filteredData.length ? filteredData.length : (page) * this.pageSize}} </span>
+              <ngb-pagination
+                [collectionSize]="filteredData.length"
+                [(page)]="page"
+                [pageSize]="pageSize"
+                (pageChange)="handlePageChange($event)"
+                [maxSize]="5"
+                [rotate]="true"
+                [boundaryLinks]="true"
+                [ellipses]="true"
+                class="m-0"
+            ></ngb-pagination>
+          </div>
+          
+          </div>
+
+        </div>
+   
+        
+  </app-card>
+  </div>
+  
+  </div>
+
+
+    <!-- Modal for Approval or Rejection ticket -->
+  <div class="modal fade" id="approvalModal" #approvalModal tabindex="-1" aria-labelledby="approvalModalLabel" aria-hidden="true">
+    <div class="modal-dialog approval-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title " id="approvalModalLabel">Ticket Approval</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" (click)="onReset()"  aria-label="Close" ></button>
+        </div>
+        <form [formGroup]="ticketForm" (ngSubmit)="onSubmit()">
+          <div class="modal-body" *ngIf="ticketItem">
+            <div class="container ticket-details border rounded-2 bg-light">
+              <div class="row border-1">
+                <div class="col-12 col-md-6 ticket-detail">
+                  <strong>Type:</strong> {{ ticketItem.type }}
+                </div>
+                <div class="col-12 col-md-6 ticket-detail">
+                  <strong>Modal No:</strong> {{ ticketItem.modalno }}
+                </div>
+              
+              </div>
+              <div class="row ">
+                <div class="col-12 col-md-6 ticket-detail">
+                  <strong>Serial No:</strong> {{ ticketItem.itemserialno }}
+                </div>
+                <div class="col-12 col-md-6 ticket-detail">
+                  <strong>Service Tag No:</strong> {{ ticketItem.servicetypeno || 'NA'}}
+                </div>
+              
+              </div>
+              <div class="row ">
+                <div class="col-12 col-md-6 ticket-detail">
+                  <strong>Issue:</strong> {{ ticketItem.issue }}
+                </div>
+                <div class="col-12 col-md-6 ticket-detail">
+                  <strong>Status: </strong> 
+                  <span [ngClass]="{
+                    'badge rounded-pill': true,
+                    'text-bg-success': ticketItem.status.trim().toLowerCase() === 'closed',
+                    'text-bg-primary': ticketItem.status.trim().toLowerCase() === 'open',
+                    'text-bg-warning text-dark': ticketItem.status.trim().toLowerCase() === 'in progress'
+                  }" [style.backgroundColor]="getBackgroundColor(ticketItem.status)">
+                  {{ ticketItem.status }}
+                  </span>
+                </div>
+              
+              </div>
+              <div class="row">
+                <div class="col-12 col-md-6 ticket-detail">
+                  <strong>Description:</strong> {{ ticketItem.description }}
+                </div>
+                <div class="col-12 col-md-6 ticket-detail">
+                  <strong>Created Date:</strong> {{ ticketItem.created_date | date:'dd/MM/yyyy'}}
+                </div>
+              </div>
+            </div>
+
+        <div>
+          <div class="row mt-2">
+            <div class="col-6 text-center">
+              <input type="radio" id="approve" name="approval"  value="Approved" (click)="onApprove()" class="btn-check" />
+              <label class="radio-label btn btn-primary w-100" for="approve">
+                <i class="bi bi-check-circle"></i> Approve Ticket
+              </label>
+            </div>
+            <div class="col-6 text-center">
+              <input type="radio" id="reject" name="reject" value="Rejected"  (click)="onReject()" class="btn-check" />
+              <label class="radio-label btn btn-danger w-100" for="reject">
+                <i class="bi bi-x-circle"></i> Reject Ticket
+              </label>
+            </div>
+          </div>
+          
+          <div class="row mt-2 " >
+            <div class="col-12 mb-2" *ngIf="showApproveInput">
+              <label for="assign_to">Assign To:</label>
+              <!-- <select id="assign_to" formControlName="assign_to" class="form-control">
+                <option [value]="" disabled>Select User to Assign</option>
+                <option *ngFor="let employee of employeeData" [value]="employee.id">
+                  {{ employee.firstname }}
+                </option>
+              </select> -->
+              <ng-select 
+                [items]="employeeData"
+                bindLabel="firstname"
+                bindValue="id"
+                placeholder="Select User to Assign"
+                formControlName="assign_to"
+                [searchable]="true"
+                [clearable]="true"
+              >
+              </ng-select>
+            </div>
+            <div class="col-12 mb-2" *ngIf="showApproveInput">
+              <label for="remark">Approval Remark:</label>
+              <textarea type="text" id="remark" class="form-control" formControlName="remark"  placeholder="Enter your remark"></textarea>
+            </div>
+
+            <div class="col-12 mb-2" *ngIf="showRejectInput">
+              <label for="remark">Rejection Remark:</label>
+              <textarea type="text" id="remark" class="form-control" formControlName="remark"  placeholder="Enter your remark"></textarea>
+            </div>
+          </div>
+
+        </div>
+        <!-- 
+          <div class="mt-1 text-center p-1 bg-light border rounded-2" *ngIf="ticketItem.itStatus != 'Pending'">
+           Current Status is : <b>{{ticketItem.itStatus}}</b> 
+          </div> -->
+        </div>
+              <div class="modal-footer" *ngIf="showApproveInput || showRejectInput">
+                  <button type="button" class="btn btn-secondary" data-bs-dismiss="modal" (click)="onReset()">Cancel</button>
+                  <!-- <button type="submit" class="btn btn-primary"  data-bs-dismiss="modal">Update</button> -->
+                  <button type="submit" 
+                        class="btn" 
+                        [ngClass]="{ 
+                          'btn-primary': showApproveInput, 
+                          'btn-danger': showRejectInput 
+                        }" 
+                        data-bs-dismiss="modal">
+                  {{ showApproveInput ? 'Approve' : 'Reject' }}
+                </button>
+              </div>
+          </form>
+      
+      </div>
+    </div>
+  </div>

@@ -1,0 +1,179 @@
+<div class="row">
+    <div class="col-xl-12">
+      <app-card cardTitle="Asset Allocated Details" [options]="false" blockClass="table-border-style">
+        <div class="d-flex gap-2">
+            <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#exampleModal" (click)="updateAllocate(0,0,'Add')"><i class="bi bi-plus"></i>Add New </button>
+            <div>
+                <input type="text" class="form-control search" [(ngModel)]="searchQuery" (input)="filterData()" placeholder="Search...">
+            </div>
+        </div>
+      
+        <div class="table-responsive">
+          <table class="table table-striped">
+            <thead>
+              <tr>
+                <th (click)="sortData('id')">ID{{getSortIcon('id')}}</th>
+                <th (click)="sortData('devicename')">Device Name{{getSortIcon('devicename')}}</th>
+                <th (click)="sortData('type')">Type{{getSortIcon('type')}}</th>
+                <th (click)="sortData('modalno')">Model No{{getSortIcon('modalno')}}</th>
+                <th (click)="sortData('department')">Department{{getSortIcon('department')}}</th>
+                <th (click)="sortData('empcode')">Employee Code{{getSortIcon('empcode')}}</th>
+                <th (click)="sortData('empname')">Employee Name{{getSortIcon('empname')}}</th>
+                <th (click)="sortData('assigndate')">Assign Date{{getSortIcon('assigndate')}}</th>
+                <th (click)="sortData('assignby')">Assign By{{getSortIcon('assignby')}}</th>
+                <th (click)="sortData('remarks')">Remarks{{getSortIcon('remarks')}}</th>
+                <th (click)="sortData('status')">Status{{getSortIcon('status')}}</th>
+               
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let item of filteredData |slice: (page-1) * 10 : (page-1) * 10 + 10">
+                <td>{{item.id}}</td>
+                <td>{{item.devicename}}</td>
+                <td>{{item.type}}</td>
+                <td>{{item.modalno}}</td>
+                <td>{{item.department}}</td>
+                <td>{{item.empcode}}</td>
+                <td>{{item.empname}}</td>
+                <td>{{item.assigndate | date:'dd/MM/yyyy'}}</td>
+                <td>{{item.assignby}}</td>
+                <td>{{item.remarks}}</td>
+                <td>{{item.status}}</td>
+              
+                <td>
+                  <i class="bi bi-pencil-square text-primary fw-bold cursor-pointer" data-bs-toggle="modal" data-bs-target="#exampleModal" (click)="updateAllocate(item.id, item, 'Update')"></i>&nbsp;
+               
+                  <i class="bi bi-trash text-danger fw-bold cursor-pointer" (click)="deleteAllocate(item.id)"></i>
+                 
+                </td>
+              </tr>
+            </tbody>
+          </table>
+          <ngb-pagination [collectionSize]="50" [pageSize]="10" [maxSize]="5" [rotate]="true" [(page)]="page" [boundaryLinks]="true" aria-label="Default pagination" class="d-flex justify-content-end pagination-rounded-flat pagination-success"></ngb-pagination>
+          
+        </div>
+      </app-card>
+    </div>
+  </div>
+
+  <div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h1 class="modal-title fs-5" id="exampleModalLabel">Add New</h1>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <form [formGroup]="allocateForm" (ngSubmit)="onSubmit()">
+          <div class="modal-body">
+            <div class="row mb-2">
+              <div class="col-12 col-md-6 mb-2 mb-md-0">
+                <label for="devicename">Device Name:</label>
+                <input id="devicename" formControlName="devicename" class="form-control">
+                <div *ngIf="devicename?.invalid && devicename?.touched" class="error-message">
+                  Device name is required.
+                </div>
+              </div>
+              <div class="col-12 col-md-6">
+                <label for="type">Type:</label>
+                <select id="type" formControlName="type" class="form-control custom-width">
+                  <option value="" disabled>Select Type</option>
+                  <option *ngFor="let type of typeData" [value]="type.type_name">{{ type.type_name }}</option>
+                </select>
+                <div *ngIf="type?.invalid && type?.touched" class="error-message">
+                  Type is required.
+                </div>
+              </div>
+            </div>
+        
+            <div class="row mb-2">
+              <div class="col-12 col-md-6 mb-2 mb-md-0">
+                <label for="modalno">Modal No:</label>
+                <select id="modalno" formControlName="asset_id" class="form-control">
+                  <option value="" disabled>Select modalno</option>
+
+                  <option *ngFor="let modal of filteredModalNumbers; let index" [value]="modal.id">{{ modal.modalno }}</option>
+                </select>
+                <div *ngIf="modalno?.invalid && modalno?.touched" class="error-message">
+                  Modal no. is required.
+                </div>
+              </div>
+              <div class="col-12 col-md-6">
+                <label for="department">Department:</label>
+                <select id="department" formControlName="department" class="form-control">
+                  <option value="" disabled>Select department</option>
+                  <option *ngFor="let department of employeeData" [value]="department.department">{{ department.department }}</option>
+                </select>
+                <div *ngIf="department?.invalid && department?.touched" class="error-message">
+                  Department is required.
+                </div>
+              </div>
+            </div>
+        
+            <div class="row mb-2">
+              <div class="col-12 col-md-6 mb-2 mb-md-0">
+                <label for="empcode">Emp Code:</label>
+                <input id="empcode" formControlName="empcode" class="form-control">
+                <div *ngIf="empcode?.invalid && empcode?.touched" class="error-message">
+                  Employee code is required.
+                </div>
+              </div>
+              <div class="col-12 col-md-6">
+                <label for="empname">Emp Name:</label>
+                <input id="empname" formControlName="empname" class="form-control">
+                <div *ngIf="empname?.invalid && empname?.touched" class="error-message">
+                  Employee name is required.
+                </div>
+              </div>
+            </div>
+        
+            <div class="row mb-2">
+              <div class="col-12 col-md-6 mb-2 mb-md-0">
+                <label for="assigndate">Assign Date:</label>
+                <input type="date" id="assigndate" formControlName="assigndate" class="form-control">
+                <div *ngIf="assigndate?.invalid && assigndate?.touched" class="error-message">
+                  Date is required.
+                </div>
+              </div>
+              <div class="col-12 col-md-6">
+                <label for="assignby">Assign By:</label>
+                <input id="assignby" formControlName="assignby" class="form-control">
+                <div *ngIf="assignby?.invalid && assignby?.touched" class="error-message">
+                  Assign By is required.
+                </div>
+              </div>
+            </div>
+        
+            <div class="row mb-2">
+              <div class="col-12 col-md-6 mb-2 mb-md-0">
+                <label for="remarks">Remark:</label>
+                <input id="remarks" formControlName="remarks" class="form-control">
+                <div *ngIf="remarks?.invalid && remarks?.touched" class="error-message">
+                  Remark is required.
+                </div>
+              </div>
+              <div class="col-12 col-md-6">
+                <label for="status">Status:</label>
+                <select id="status" formControlName="status" class="form-control">
+                  <option value="" disabled>Select status</option>
+                  <option value="Idle">Idle</option>
+                  <option value="Assign">Assign</option>
+                  <option value="DeAssign">DeAssign</option>
+                  <option value="Scrap">Scrap</option>
+                </select>
+                <div *ngIf="status?.invalid && status?.touched" class="error-message">
+                  Status is required.
+                </div>
+              </div>
+            </div>
+        
+            <div class="modal-footer">
+              <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+              <button type="submit" class="btn btn-primary" [disabled]="allocateForm.invalid" data-bs-dismiss="modal">Save</button>
+            </div>
+          </div>
+        </form>
+        
+      </div>
+    </div>
+  </div>

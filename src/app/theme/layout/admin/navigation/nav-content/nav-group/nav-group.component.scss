@@ -1,0 +1,30 @@
+/* Remove margin and padding from the <hr> element */
+hr {
+    margin: 0;
+    padding: 0px;
+  }
+  
+  /* Ensure no extra margins or paddings for nav components */
+  app-nav-group, app-nav-collapse, app-nav-item {
+    margin: 0px !important;
+    padding: 0px !important;
+  }
+
+  /* If using a container or list, ensure no additional spacing */
+  ul, ol {
+    margin: 0;
+    padding: 0;
+  }
+  
+  /* Adjust if you have specific classes for your navigation items */
+  .nav-item {
+    margin: 0;
+    padding: 0px;
+  }
+  
+  /* Ensure parent container has no additional spacing */
+  nav {
+    margin: 0;
+    padding: 0px;
+  }
+  

@@ -1,0 +1,103 @@
+// styles.scss
+
+// $primary: #007bff;
+// $success: #28a745;
+// $warning: #ffc107;
+// $danger: #dc3545;
+
+
+.bg-c-blue {
+  background: linear-gradient(45deg,#4099ff,#73b4ff);
+}
+
+.bg-c-green {
+  background: linear-gradient(45deg,#2ed8b6,#59e0c5);
+}
+
+.bg-c-yellow {
+  background: linear-gradient(45deg,#FFB64D,#ffcb80);
+}
+
+.bg-c-pink {
+  background: linear-gradient(45deg,#FF5370,#ff869a);
+}
+
+.order-card {
+    color: white;
+
+    .card-body {
+        padding: 20px;
+        position: relative;
+
+        h6,
+        h2,
+        p {
+            color: white; 
+        }
+
+        h6 {
+            margin-bottom: 1rem;
+        }
+
+        h2 {
+            i {
+                font-size: 2rem;
+                margin-right: 1rem;
+            }
+
+            span {
+                font-size: 2rem;
+            }
+        }
+
+        p {
+            margin-bottom: 0;
+
+            span {
+                font-size: 1.2rem;
+                float: right;
+            }
+        }
+    }
+}
+
+.table {
+  width: 100%;
+}
+
+.asset-image {
+  width: 50px;
+  height: 35px;
+}
+
+th, td{
+  align-items: center;
+  text-align: center;
+}
+
+.table-container {
+  height: 535px; 
+  overflow-y: auto; 
+}
+
+.table thead {
+   background-color: #f9f9f9;
+  //background: linear-gradient(45deg,#4099ff,#73b4ff);
+  position: sticky; 
+  top: 0; 
+  z-index: 1; 
+}
+// .table thead th {
+//   color: white;
+// }
+@media (max-width: 1366px) {
+  .table-container {
+    height: 400px; 
+  }
+}
+
+@media (max-width: 768px) {
+  .table-container {
+    height: 350px; 
+  }
+}

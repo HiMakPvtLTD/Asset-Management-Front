@@ -1,0 +1,146 @@
+<ul class="navbar-nav ms-auto">
+  <li>
+    <div class="dropdown" ngbDropdown placement="auto">
+      <a ngbDropdownToggle href="javascript:">
+        <!-- <i class="icon feather icon-bell" title="Notification"></i> -->
+        <!-- <span class="badge bg-danger">{{ ticketCount }}</span>  -->
+        <span class="badge bg-danger" *ngIf="ticketCount > 0">{{ ticketCount }}</span>
+      </a>
+      <div ngbDropdownMenu class="dropdown-menu dropdown-menu-end notification">
+        <div class="noti-head">
+          <h6 class="d-inline-block m-b-0">Notifications</h6>
+          <!-- <div class="float-end">
+            <a href="javascript:" class="m-r-10">mark as read</a>
+            <a href="javascript:">clear all</a>
+          </div> -->
+        </div>
+        <ul class="noti-body">
+          <li class="n-title">
+            <p class="m-b-0">NEW</p>
+          </li>
+          <li class="notification" *ngFor="let ticket of tickets">
+            <div class="media" (click)="goToApprovalPage(ticket)">
+              <!-- <img [src]="userImage" class="img-radius wid-40" alt="User-Profile-Image" /> -->
+              <div class="media-body ">
+                <p>
+                  <strong>{{ ticket.employee_name }}</strong>
+                  <span class="n-time text-muted">
+                    <i class="icon feather icon-clock m-r-10"></i>{{ ticket.updated_date | date:'short' }} 
+                  </span>
+                </p>
+                <p>New ticket added: <strong>{{ ticket.running_stage }}</strong> </p>
+                <p>Status: <strong>{{ ticket.approval_status }}</strong></p> 
+              </div>
+            </div>
+          </li>
+          <li *ngIf="ticketCount == 0">
+            No any pending tickets
+          </li>
+          <!-- <li class="n-title">
+            <p class="m-b-0">EARLIER</p>
+          </li> -->
+        </ul>
+        <!-- <div class="noti-footer">
+          <a href="javascript:">show all</a>
+        </div> -->
+      </div>
+    </div>
+  </li>
+  <li>
+    <div class="dropdown drp-user" ngbDropdown placement="auto">
+      <a href="javascript:" ngbDropdownToggle>
+        <img [src]="userImage" class="img-radius wid-40" alt="User-Profile-Image" />
+      </a>
+      <div class="dropdown-menu dropdown-menu-end profile-notification" ngbDropdownMenu>
+        <div class="pro-head">
+          <img [src]="userImage" class="img-radius wid-100" alt="User-Profile-Image" />
+          <span>{{ username }}</span>
+          <a href="javascript:" class="dud-logout" title="Logout">
+            <i class="feather icon-log-out" (click)="logout()"></i>
+          </a>
+        </div>
+        <ul class="pro-body">
+          <li data-bs-toggle="modal" ngbTooltip="View Details" data-bs-target="#profileModal">
+            <a href="javascript:" class="dropdown-item"><i class="feather icon-user"></i> Profile</a>
+          </li>
+          <!-- <li>
+            <a href="javascript:" class="dropdown-item"><i class="feather icon-mail"></i> My Messages</a>
+          </li>
+          <li>
+            <a href="javascript:" class="dropdown-item"><i class="feather icon-lock"></i> Lock Screen</a>
+          </li> -->
+        </ul>
+      </div>
+    </div>
+  </li>
+</ul>
+
+
+<section
+  class="header-user-list"
+  *ngIf="visibleUserList && !this.gradientConfig.isRtlLayout"
+  [ngClass]="{ open: visibleUserList }"
+  [@slideInOutLeft]
+>
+  <app-chat-user-list
+    (ChatToggle)="onChatToggle($event)"
+    (ChatCollapse)="this.visibleUserList = !this.visibleUserList; this.chatMessage = false"
+  ></app-chat-user-list>
+</section>
+
+<section class="header-chat" *ngIf="chatMessage && !this.gradientConfig.isRtlLayout" [ngClass]="{ open: chatMessage }" [@slideInOutLeft]>
+  <app-chat-msg (ChatToggle)="this.chatMessage = !this.chatMessage" [friendId]="friendId"></app-chat-msg>
+</section>
+
+<section
+  class="header-user-list"
+  *ngIf="visibleUserList && this.gradientConfig.isRtlLayout"
+  [ngClass]="{ open: visibleUserList }"
+  [@slideInOutRight]
+>
+  <app-chat-user-list
+    (ChatToggle)="onChatToggle($event)"
+    (ChatCollapse)="this.visibleUserList = !this.visibleUserList; this.chatMessage = false"
+  ></app-chat-user-list>
+</section>
+
+<section class="header-chat" *ngIf="chatMessage && this.gradientConfig.isRtlLayout" [ngClass]="{ open: chatMessage }" [@slideInOutRight]>
+  <app-chat-msg (ChatToggle)="this.chatMessage = !this.chatMessage" [friendId]="friendId"></app-chat-msg>
+</section>
+
+<div class="modal fade slide" id="profileModal" tabindex="-1" aria-labelledby="profileModalLabel" aria-hidden="true" data-bs-backdrop="false">
+  <div class="modal-dialog modal-dialog-centered modal-md"> 
+    <div class="modal-content card widget-card border-light shadow-sm custom-shadow custom-card-width">
+      <div class="card-header d-flex justify-content-between align-items-center bg-primary text-white">
+        <h5 class="mb-0 text-light">Welcome, {{ username }}</h5>
+        <button type="button" class="btn-close text-white me-3" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="card-body" >
+        <div class="text-center m-4" *ngIf="filteredEmployee"> 
+          <img [src]="userImage" class="img-fluid rounded-circle profile-img" alt="User Profile" /> 
+          <h4 class="mt-3">{{ filteredEmployee.firstname }}</h4> 
+          <p class="text-secondary">{{ filteredEmployee.department }}</p>
+        </div>
+        <ul class="list-group list-group-flush mb-4">
+          <li class="list-group-item d-flex justify-content-between align-items-center">
+            <span><strong>Employee Code</strong></span>
+            <span>{{ filteredEmployee?.emp_code }}</span>
+          </li>
+          <li class="list-group-item d-flex justify-content-between align-items-center">
+            <span><strong>Email</strong></span>
+            <span>{{ filteredEmployee?.email || 'NA' }}</span>
+          </li>
+          <li class="list-group-item d-flex justify-content-between align-items-center">
+            <span><strong>Mobile</strong></span>
+            <span>{{ filteredEmployee?.mobile || 'NA' }}</span>
+          </li>
+        </ul>
+        <!-- Optional action button -->
+        <!-- <div class="text-center">
+          <button class="btn btn-primary btn-lg" type="button">Follow</button> 
+        </div> -->
+      </div>
+    </div>
+  </div>
+</div>
+

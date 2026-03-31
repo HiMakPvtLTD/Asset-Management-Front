@@ -1,0 +1,79 @@
+<div class="row">
+    <div class="col-xl-12">
+      <app-card cardTitle="All Logs Report" [options]="false" blockClass="table-border-style">
+        <div class="d-flex gap-2">
+          <div>
+            <input type="text" class="form-control search" [(ngModel)]="searchQuery" (input)="filterData()" placeholder="Search...">
+        </div>
+        <button (click)="downloadExcel()" class="btn btn-success ms-auto"><i class="bi bi-filetype-xlsx fs-6" (click)="downloadExcel()"></i></button>
+        </div>
+       
+        <div class="table-responsive mt-3">
+          <table class="table table-striped">
+            <thead>
+              <tr>
+                <!-- <th (click)="sortData('id')">ID{{getSortIcon('id')}}</th> -->
+                <th (click)="sortData('firstname')">Employee Name{{getSortIcon('firstname')}}</th>
+                <!-- <th (click)="sortData('lastname')">Last Name{{getSortIcon('lastname')}}</th> -->
+                <th (click)="sortData('department')">Department{{getSortIcon('department')}}</th>
+                <!-- <th (click)="sortData('emp_code')">Emp Code{{getSortIcon('emp_code')}}</th> -->
+                <th (click)="sortData('type')">Type {{getSortIcon('type')}}</th>
+                <th (click)="sortData('modalno')">Modal No {{getSortIcon('modalno')}}</th>
+                <th (click)="sortData('itemserialno')">Serial No {{getSortIcon('itemserialno')}}</th>
+                <th (click)="sortData('servicetypeno')">Service Tag No {{getSortIcon('servicetypeno')}}</th>
+                <!-- <th (click)="sortData('device_ip')">Device IP {{getSortIcon('device_ip')}}</th>
+                <th (click)="sortData('device_mac')">Device MAC {{getSortIcon('device_mac')}}</th>
+                <th (click)="sortData('wifi_ip')">Wi-fi IP {{getSortIcon('wifi_ip')}}</th>
+                <th (click)="sortData('wifi_mac')">Wi-fi MAC {{getSortIcon('wifi_mac')}}</th> -->
+                <th (click)="sortData('assign_by')">Assign By {{getSortIcon('assign_by')}}</th>
+                <th (click)="sortData('status')">Status {{getSortIcon('status')}}</th>
+                <th (click)="sortData('remark')">Remark {{getSortIcon('remark')}}</th>
+                <th (click)="sortData('assign_date')">Assign Date {{getSortIcon('assign_date')}}</th>
+                <th (click)="sortData('deassign_date')">Deassign Date {{getSortIcon('deassign_date')}}</th>
+                <th (click)="sortData('returnDate')">Return Date {{getSortIcon('returnDate')}}</th>
+            </tr>
+            </thead>
+            <tbody>
+                <tr *ngFor="let item of paginatedFilteredData; let i = index ">
+                <!-- <td>{{  item.id }}</td> -->
+                <td>{{item.firstname}}</td>
+                <!-- <td>{{emp.lastname}}</td> -->
+                <td>{{item.department}}</td>
+                <!-- <td>{{item.emp_code}}</td> -->
+                <td>{{item.type}}</td>
+                <td>{{item.modalno}}</td>
+                <td>{{item.itemserialno || '--'}}</td>
+                <td>{{item.servicetypeno || '--'}}</td>
+                <!-- <td>{{item.device_ip || '--'}}</td>
+                <td>{{item.device_mac || '--'}}</td>
+                <td>{{item.wifi_ip || '--'}}</td>
+                <td>{{item.wifi_mac || '--'}}</td> -->
+                <td>{{item.assign_by }}</td>
+                <td>{{item.status }}</td>
+                <td>{{item.remark || "--"}}</td>
+                <td>{{ item.assign_date ? (item.assign_date | date: 'dd/MM/yyyy') : '--' }}</td>
+                <td>{{ item.deassign_date ? (item.deassign_date | date: 'dd/MM/yyyy') : '--' }}</td>
+                <td>{{ item.returnDate ? (item.returnDate | date: 'dd/MM/yyyy') : '--' }}</td>
+              </tr>
+            </tbody>
+          </table>
+
+        <div class="d-flex justify-content-end align-items-center gap-3">
+          <span>Items Per Page {{(page - 1) * this.pageSize + 1}} - {{(page) * this.pageSize > filteredData.length ? filteredData.length : (page) * this.pageSize}} </span>
+            <ngb-pagination
+              [collectionSize]="filteredData.length"
+              [(page)]="page"
+              [pageSize]="pageSize"
+              (pageChange)="handlePageChange($event)"
+              [maxSize]="5"
+              [rotate]="true"
+              [boundaryLinks]="true"
+              [ellipses]="true"
+              class="m-0"
+          ></ngb-pagination>
+        </div>
+        
+        </div>
+      </app-card>
+    </div>
+  </div>

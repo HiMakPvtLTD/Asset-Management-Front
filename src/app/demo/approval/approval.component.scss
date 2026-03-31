@@ -1,0 +1,79 @@
+.approval-container {
+    padding: 20px;
+    background-color: #f9f9f9;
+    border-radius: 8px;
+  }
+  
+  .table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+  
+  .table th, 
+  .table td {
+    padding: 8px 8px;
+    text-align: center;
+    border: 1px solid #ddd;
+    font-size: 13px;
+  }
+  
+  .table th {
+    background-color: #4099ff;
+    // background: linear-gradient(to right, #4099ff, #73b4ff); 
+    color: white;
+  }
+  
+  .table tr:nth-child(even) {
+    background-color: #f2f2f2; 
+  }
+  
+  .table tr:hover {
+    background-color: #ddd; 
+  }
+  
+  .approve-button {
+    background-color: #58d8a3; 
+    color: white;
+    border: none;
+    padding: 5px 8px;
+    text-align: center;
+    text-decoration: none;
+    display: inline-block;
+    font-size: 12px;
+    border-radius: 5px;
+    margin-right: 8px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+  }
+  .cancel-button {
+    background-color: #f55e5e; 
+    color: white;
+    border: none;
+    padding: 5px 8px;
+    text-align: center;
+    text-decoration: none;
+    display: inline-block;
+    font-size: 12px;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+  }
+  
+  
+  .approve-button:hover {
+    background-color: #45a049; 
+  }
+  .cancel-button:hover {
+    background-color: #f33434; 
+  }
+
+  .approve-button:disabled,
+  .cancel-button:disabled  {
+    background-color: #ccc; 
+    color: #666;            
+    cursor: not-allowed;    
+  }
+
+
+
+
