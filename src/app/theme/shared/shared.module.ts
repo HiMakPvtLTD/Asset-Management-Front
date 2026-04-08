@@ -7,7 +7,6 @@ import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { BreadcrumbComponent } from './components/breadcrumb/breadcrumb.component';
 import { CardComponent } from './components/card/card.component';
 import { DataFilterPipe } from './filter/data-filter.pipe';
-import { SpinnerComponent } from './components/spinner/spinner.component';
 
 // third party
 import { NgScrollbarModule } from 'ngx-scrollbar';
@@ -20,7 +19,6 @@ import { NgbDropdownModule, NgbNavModule, NgbModule } from '@ng-bootstrap/ng-boo
 import { HTTP_INTERCEPTORS, HttpClientModule } from '@angular/common/http';
 import { ToastrModule } from 'ngx-toastr';
 import { NgMultiSelectDropDownModule } from 'ng-multiselect-dropdown';
-import {NgbPaginationModule} from '@ng-bootstrap/ng-bootstrap';
 import { AuthService } from 'src/app/services/auth.service';
 import { AuthInterceptor } from 'src/app/demo/authentication/auth.interceptor';
 import { QRCodeModule } from 'angularx-qrcode';
@@ -43,9 +41,7 @@ import { NgSelectModule } from '@ng-select/ng-select';
     NgClickOutsideDirective,
     ToastrModule.forRoot(),
     NgMultiSelectDropDownModule.forRoot(),
-    NgbPaginationModule,
     QRCodeModule,
-    NgxSpinnerModule,
     ZXingScannerModule,
     NgSelectModule
 
@@ -57,15 +53,15 @@ import { NgSelectModule } from '@ng-select/ng-select';
     CardComponent,
     BreadcrumbComponent,
     DataFilterPipe,
-    SpinnerComponent,
     NgbModule,
     NgbDropdownModule,
     NgbNavModule,
     NgScrollbarModule,
+    NgxSpinnerModule,
     NgClickOutsideDirective,
     
   ],
-  declarations: [DataFilterPipe, SpinnerComponent],
+  declarations: [DataFilterPipe],
   providers: [
     AuthService,
     { provide: HTTP_INTERCEPTORS, useClass: AuthInterceptor, multi: true } 

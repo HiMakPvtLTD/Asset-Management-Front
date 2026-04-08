@@ -2,10 +2,8 @@ import { CommonModule } from '@angular/common';
 import { Component, OnInit } from '@angular/core';
 import { AssignService } from 'src/app/services/assignService';
 import { SharedModule } from 'src/app/theme/shared/shared.module';
-// import * as XLSX from 'xlsx';
 import XLSX from "xlsx-js-style";
 
-import { NgxSpinnerService } from "ngx-spinner";
 
 interface AssignAssetItem {
   id: number;
@@ -42,7 +40,7 @@ export default class AssignReportsComponent implements OnInit{
   page = 1;
   pageSize = 10;
 
-  constructor(private assignService:AssignService, private spinner: NgxSpinnerService){}
+  constructor(private assignService:AssignService){}
 
   ngOnInit(): void {
     this.getAllAssignAsset();
@@ -53,7 +51,7 @@ export default class AssignReportsComponent implements OnInit{
     this.assignService.getAllAssignAssets().subscribe((data) => {
       this.assignDetails = data;
       this.filteredData = [...this.assignDetails];
-      console.log(this.filteredData,'filteredData')
+     
       this.isSpinnerVisible = false;
       //console.log(this.assignDetails,'data')
       this.sliceTableData(this.page);
@@ -63,92 +61,6 @@ export default class AssignReportsComponent implements OnInit{
   onPageChange(event: any) {
     this.page = event;
   }
-
-  // downloadExcel(): void {
-  //   // Create a worksheet from your data
-  //   const worksheet: XLSX.WorkSheet = XLSX.utils.json_to_sheet(this.assignDetails);
-
-  //   // Create a workbook and add the worksheet to it
-  //   const workbook: XLSX.WorkBook = {
-  //     Sheets: { 'data': worksheet },
-  //     SheetNames: ['data']
-  //   };
-
-  //   // Convert the workbook to a binary array
-  //   const excelBuffer: any = XLSX.write(workbook, { bookType: 'xlsx', type: 'array' });
-
-  //   // Save the Excel file
-  //   this.saveAsExcelFile(excelBuffer, 'assign_asset_data');
-  // }
-  // private saveAsExcelFile(buffer: any, fileName: string): void {
-  //   const data: Blob = new Blob([buffer], { type: 'application/octet-stream' });
-  //   saveAs(data, `${fileName}_${new Date().getTime()}.xlsx`);
-  // }
-
-//   downloadExcel = this.debounce(() => {
-//     let Heading = [['Employee Name', 'Asset ID', 'Employee Code', 'Assign Date', 'Status', 'Service Tag No.', 'Department', 'Assign By',
-//                     'Device IP', 'Device Mac', 'Wifi IP', 'Wifi Mac', 'Type', 'Modal No', 'Item Serial No']];
-
-//     // Create a new workbook
-//     const wb = XLSX.utils.book_new();
-    
-//     // Create a worksheet
-//     const ws = XLSX.utils.json_to_sheet([], { skipHeader: true });
-
-//     // Style for the header
-//     const headerStyle = {
-//         font: { bold: true },
-//         fill: { fgColor: { rgb: "c3d8e8" } }, // Header background
-//         alignment: { horizontal: "center" }
-//     };
-
-//     // Add header with styles
-//     Heading[0].forEach((title, index) => {
-//         const cellAddress = XLSX.utils.encode_cell({ c: index, r: 0 });
-//         ws[cellAddress] = { v: title, s: headerStyle };
-//     });
-
-//     // Add data starting from the second row
-//     XLSX.utils.sheet_add_json(ws, this.assignDetails, { origin: 'A2', skipHeader: true });
-
-//     // Style for data cells (center alignment)
-//     const dataStyle = {
-//         alignment: { horizontal: "center" }
-//     };
-
-//     // Auto-adjust column widths and apply styles to data cells
-//     const columnCount = Heading[0].length;
-//     const colWidths = new Array(columnCount).fill(0);
-
-//     Heading[0].forEach((title, index) => {
-//         colWidths[index] = Math.max(title.length, colWidths[index]);
-//     });
-
-//     this.assignDetails.forEach(item => {
-//         Object.values(item).forEach((value, index) => {
-//             // Check if value is null or undefined, and set to empty string if so
-//             const cellValue = value != null ? value.toString() : '';
-//             colWidths[index] = Math.max(cellValue.length, colWidths[index]);
-
-//             // Set the cell value and style
-//             const cellAddress = XLSX.utils.encode_cell({ c: index, r: this.assignDetails.indexOf(item) + 1 });
-//             ws[cellAddress] = { v: cellValue, s: dataStyle };
-//         });
-//     });
-
-//     // Set the column widths in the worksheet
-//     ws['!cols'] = colWidths.map(width => ({ wpx: width * 10 })); // Adjust multiplier for desired width
-
-//     // Append the worksheet to the workbook
-//     XLSX.utils.book_append_sheet(wb, ws, 'Sheet1');
-
-//     const now = new Date();
-//     const dateString = now.toISOString().split('T')[0]; // Format: YYYY-MM-DD
-//     const fileName = `Assign_Asset_Data_${dateString}.xlsx`;
-
-//     // Write the file
-//     XLSX.writeFile(wb, fileName);
-// }, 200);
 
   downloadExcel = this.debounce(() => {
     // Define headers and corresponding keys from the API data
@@ -165,10 +77,7 @@ export default class AssignReportsComponent implements OnInit{
         { header: 'Assign Date', key: 'assign_date' },
         { header: 'Assign Remark', key: 'remark' },
         { header: 'Asset-Assign By', key: 'assign_by' },
-        // { header: 'Status', key: 'status' },
-      
-       
-        
+        // { header: 'Status', key: 'status' }, 
     ];
 
     // Create a new workbook
@@ -241,7 +150,7 @@ export default class AssignReportsComponent implements OnInit{
 
 
 
-debounce(func, wait) {
+debounce(func:any, wait:any) {
   let timeout;
   return function(...args) {
       const context = this;

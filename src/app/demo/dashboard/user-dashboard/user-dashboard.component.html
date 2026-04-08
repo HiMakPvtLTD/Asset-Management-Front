@@ -140,10 +140,10 @@
         <a ngbNavLink><i class="bi bi-ticket-detailed m-r-10"></i>Your Tickets</a>
         <ng-template ngbNavContent>
         <div>
-          <div class="text-center mt-3" *ngIf="allTickets.length<=0">
-          <h6>  No Tickets Found</h6>
+<div class="text-center mt-3" *ngIf="allTickets?.length <= 0">
+            <h6>  No Tickets Found</h6>
           </div>
-            <div class="table-responsive mt-3" *ngIf="allTickets.length>0">
+            <div class="table-responsive mt-3" *ngIf="allTickets?.length >= 0">
             <table class="table table-striped">
               <thead>
                 <tr>

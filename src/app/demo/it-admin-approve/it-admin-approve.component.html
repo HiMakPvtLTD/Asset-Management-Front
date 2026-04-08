@@ -49,12 +49,22 @@
                     </td>
                     <td>{{ ticket.update_date ? (ticket.update_date | date: 'dd MMM yyyy, h:mm a') : '--' }}</td>
                     <td>{{ ticket.running_stage }}</td>
-                    <td [ngClass]="{
+                    <!-- <td [ngClass]="{
                       'status-pending': ticket.approval_status === 'Pending',
                       'status-approved': ticket.approval_status === 'Approved',
                       'status-rejected': ticket.approval_status === 'Rejected'
                       }">
                       {{ ticket.approval_status }}
+                  </td> -->
+                  <td>
+                    <span class="badge"
+                      [ngClass]="{
+                        'bg-warning text-dark': ticket.approval_status?.trim().toLowerCase() === 'pending',
+                        'bg-success': ticket.approval_status?.trim().toLowerCase() === 'approved',
+                        'bg-danger': ticket.approval_status?.trim().toLowerCase() === 'rejected'
+                      }">
+                      {{ ticket.approval_status }}
+                    </span>
                   </td>
                     <td>{{ ticket.assign_to || '--'}}</td>
                     <td>

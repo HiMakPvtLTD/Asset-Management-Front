@@ -31,13 +31,13 @@ export class EmployeeService {
     return this.http.get<Employee[]>(this.baseUrl);
   }
 
-    getEmployeesIT(): Observable<Employee[]> {
+   getEmployeesIT(): Observable<Employee[]> {
     return this.http.get<Employee[]>(this.baseUrl+'/IT');
   }
 
-  getEmployees1() {
-    return this.http.get(this.baseUrl+"/getAllEmployeesFromMsSql");
-  }
+  // getEmployees1() {
+  //   return this.http.get(this.baseUrl+"/getAllEmployeesFromMsSql");
+  // }
 
   getEmpCodeByDepartment(departmentId: number): Observable<any> {
       return this.http.get(`${this.baseUrl}/${departmentId}`);

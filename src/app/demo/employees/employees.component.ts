@@ -13,11 +13,8 @@ import { saveAs } from 'file-saver';
 import { isNumber } from 'lodash';
 import { QRCodeService } from 'src/app/services/qr-code.service';
 import { RoleService } from 'src/app/services/roleService';
-// import { DataService } from 'src/app/services/DataService';
 import { AssignService } from 'src/app/services/assignService';
-import UserTicketsComponent from "../user-tickets/user-tickets.component";
 import { QRCodeModule } from 'angularx-qrcode';
-import { ZXingScannerModule } from '@zxing/ngx-scanner';
 import QRCode from 'qrcode';
 
 interface EmployeeDataItem {
@@ -37,7 +34,7 @@ interface EmployeeDataItem {
 @Component({
   selector: 'app-employees',
   standalone: true,
-  imports: [CommonModule, SharedModule, UserTicketsComponent, QRCodeModule],
+  imports: [CommonModule, SharedModule, QRCodeModule],
   templateUrl: './employees.component.html',
   styleUrls: ['./employees.component.scss']
 })
@@ -108,7 +105,7 @@ export default class EmployeesComponent implements OnInit {
     });
   
     this.getAllEmployees();
-    this.getAllEmployees1()
+    // this.getAllEmployees1()
     this.getAllDepartment();
     this.getAllRoles();
     this.getAssignAssetData();
@@ -131,7 +128,7 @@ export default class EmployeesComponent implements OnInit {
   }
   getAllEmployees(){
     this.employeeService.getEmployees().subscribe((data:any) => {
-      const temp=data.filter((item)=>item.status=='Active')
+      const temp=data.filter((item:any)=>item.status=='Active')
       this.employeeData = temp;
       
       this.filteredData = [...this.employeeData]; 
@@ -153,7 +150,7 @@ export default class EmployeesComponent implements OnInit {
     // this.employeeId = employeeId
     this.selectedQRCode = this.generateEmployeeQRData(employee);
     //this.scannedData = JSON.parse(this.selectedQRCode);
-    console.log(this.selectedQRCode,'data')
+   
     // this.qrCodeService.generateQRCode(this.generateEmployeeQRData(employee)).then((res)=>{
     //   //console.log(res)
     //   this.selectedQRCode=res
@@ -282,13 +279,13 @@ export default class EmployeesComponent implements OnInit {
   //   }
   // }
 
-  getAllEmployees1(){
-    this.employeeService.getEmployees1().subscribe(data => {
-      this.employeeData1 = data;
-      this.filteredEmployeeOptions = [...this.employeeData1]; 
-      //console.log(this.employeeData1, 'emp data')
-    })
-  }
+  // getAllEmployees1(){
+  //   this.employeeService.getEmployees1().subscribe(data => {
+  //     this.employeeData1 = data;
+  //     this.filteredEmployeeOptions = [...this.employeeData1]; 
+  //     //console.log(this.employeeData1, 'emp data')
+  //   })
+  // }
 
   getAllDepartment(){
     this.employeeService.getAllDepartments().subscribe((data:any) => {

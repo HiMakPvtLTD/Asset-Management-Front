@@ -27,9 +27,13 @@ export default class UserTicketsComponent implements OnInit{
   ticketForm: FormGroup;
   ticketId:any;
   tickets: any[] = [];
-  openTickets:any;
-  closedTickets:any;
-  inProgressTickets:any;
+  // openTickets:any;
+  // closedTickets:any;
+  // inProgressTickets:any;
+  openTickets: any[] = [];
+inProgressTickets: any[] = [];
+closedTickets: any[] = [];
+
   activeTabId = 1;
   itRemark: string = '';
   ticketIdToReject: number | null = null;
@@ -89,11 +93,6 @@ export default class UserTicketsComponent implements OnInit{
 
   }
 
-  // hasApprovedOpenTickets(): boolean {
-  //   return this.filteredOpenData.some(ticket => ticket.status === 'Open');
-  // }
-
- 
   getAllTickets(): void{
     this.ticketService.getAssignedTickets(this.userid).subscribe(
       data => {
@@ -130,14 +129,12 @@ export default class UserTicketsComponent implements OnInit{
     this.showApproveInput = true;
     this.showRejectInput = false;
     this.selectedApproval = 'Approved';
-    //console.log(this.selectedApproval,'itstatu')
   }
 
   onReject() {
     this.showRejectInput = true;
     this.showApproveInput = false;
     this.selectedApproval = 'Rejected';
-    //console.log(this.selectedApproval,'itstatu')
   }
 
 
@@ -163,14 +160,19 @@ export default class UserTicketsComponent implements OnInit{
         legendText: "{label}",
         indexLabelFontSize: 16,
         indexLabel: "{label} - {y}",
+        // dataPoints: [
+        //   { y: this.openTickets.length, label: "Open",  color: this.getOpenTicketColor() },
+        //   { y: this.inProgressTickets.length, label: "In Progress", color: this.getInProgressTicketColor()  },
+        //   { y: this.closedTickets.length, label: "Closed" ,  color: this.getClosedTicketColor() }
+        // ]
         dataPoints: [
-          { y: this.openTickets.length, label: "Open",  color: this.getOpenTicketColor() },
-          { y: this.inProgressTickets.length, label: "In Progress", color: this.getInProgressTicketColor()  },
-          { y: this.closedTickets.length, label: "Closed" ,  color: this.getClosedTicketColor() }
+          { y: this.openTickets?.length || 0, label: "Open", color: this.getOpenTicketColor() },
+          { y: this.inProgressTickets?.length || 0, label: "In Progress", color: this.getInProgressTicketColor() },
+          { y: this.closedTickets?.length || 0, label: "Closed", color: this.getClosedTicketColor() }
         ]
       }]
     };
-   function explodePie (e) {
+   function explodePie (e:any) {
       if(typeof (e.dataSeries.dataPoints[e.dataPointIndex].exploded) === "undefined" || !e.dataSeries.dataPoints[e.dataPointIndex].exploded) {
         e.dataSeries.dataPoints[e.dataPointIndex].exploded = true;
       } else {
@@ -252,12 +254,7 @@ export default class UserTicketsComponent implements OnInit{
     } else if (this.activeTabId === 2) {
       dataToExport = this.filteredOpenData;
     }
-    // else if (this.activeTabId === 3) {
-    //   dataToExport = this.filteredInProgressData;
-    // }else if (this.activeTabId === 4) {
-    //   dataToExport = this.filteredClosedData;
-    // }
-
+   
     const worksheet: XLSX.WorkSheet = XLSX.utils.json_to_sheet(dataToExport);
 
     // Create a workbook and add the worksheet to it
@@ -297,17 +294,7 @@ export default class UserTicketsComponent implements OnInit{
       dataToSort = this.filteredOpenData;
       this.sliceTableData(this.page);
     } 
-    // else if (this.activeTabId === 3) {
-    //   dataToSort = this.filteredInProgressData;
-    //   this.sliceTableData1(this.page);
-    // }else if (this.activeTabId === 4) { 
-    //    dataToSort = this.filteredClosedData;
-    //   this.sliceTableData2(this.page);
-    //  }
-    
-  // dataToSort = this.filteredData;
-  // this.sliceTableData(this.page);
-     
+  
       dataToSort.sort((a, b) => {
         const valueA = this.getValue(a, column);
         const valueB = this.getValue(b, column);
@@ -328,13 +315,7 @@ export default class UserTicketsComponent implements OnInit{
         this.filteredOpenData = [...dataToSort];
         this.sliceTableData(this.page);
       } 
-      // else if (this.activeTabId === 3) {
-      //   this.filteredInProgressData = [...dataToSort];
-      //   this.sliceTableData1(this.page);
-      // } else if (this.activeTabId === 4) {
-      //   this.filteredClosedData = [...dataToSort];
-      //   this.sliceTableData2(this.page);
-      // }
+     
     }
   
     getValue(obj: any, column: string): any {
@@ -364,18 +345,15 @@ export default class UserTicketsComponent implements OnInit{
   
       this.filteredData = filter(this.tickets);
       this.filteredOpenData = filter(this.openTickets);
-      // this.filteredInProgressData = filter(this.inProgressTickets);
-      // this.filteredClosedData = filter(this.closedTickets);
-
+  
       // Reset pagination to the first page after filtering
       this.page = 1;
       this.page1 = 1;
       this.page2 = 1;
       this.page3 = 1;
-      // Slice the data to show the first page
+      
       this.sliceTableData(this.page);
-      // this.sliceTableData1(this.page1);
-      // this.sliceTableData2(this.page2);
+    
       this.sliceTableData3(this.page3);
   }
 
@@ -465,14 +443,7 @@ export default class UserTicketsComponent implements OnInit{
     this.page = page;
     this.sliceTableData(this.page);
   }
-  // handlePageChange1(page: number) {
-  //   this.page1 = page;
-  //   this.sliceTableData1(this.page);
-  // }
-  // handlePageChange2(page: number) {
-  //   this.page2 = page;
-  //   this.sliceTableData2(this.page);
-  // }
+ 
   handlePageChange3(page: number) {
     this.page3 = page;
     this.sliceTableData3(this.page);
@@ -485,10 +456,5 @@ export default class UserTicketsComponent implements OnInit{
   private sliceTableData(page: number) {
     this.paginatedOpenFilteredData = this.filteredOpenData.slice((page - 1) * this.pageSize, page * this.pageSize);
   }
-  // private sliceTableData1(page: number) {
-  //   this.paginatedInProgressFilteredData = this.filteredInProgressData.slice((page - 1) * this.pageSize, page * this.pageSize);
-  // }
-  // private sliceTableData2(page: number) {
-  //   this.paginatedClosedFilteredData = this.filteredClosedData.slice((page - 1) * this.pageSize, page * this.pageSize);
-  // }
+ 
 }

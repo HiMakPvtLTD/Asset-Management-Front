@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, HostListener, Input, OnInit } from '@angular/core';
+import { ChangeDetectionStrategy, ChangeDetectorRef, Component, HostListener, Input, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { ToastrService } from 'ngx-toastr';
 import { AuthService } from 'src/app/services/auth.service';
@@ -8,13 +8,16 @@ import { VehicleRequisitionService } from 'src/app/services/vehicleRequisition.s
 import { SharedModule } from 'src/app/theme/shared/shared.module';
 import XLSX from "xlsx-js-style";
 import * as bootstrap from 'bootstrap';
+import { NgxSpinnerModule, NgxSpinnerService } from 'ngx-spinner';
 
 @Component({
   selector: 'app-vehicle-requisition',
   standalone: true,
-  imports: [CommonModule, SharedModule],
+  imports: [CommonModule, SharedModule, NgxSpinnerModule],
   templateUrl: './vehicle-requisition.component.html',
-  styleUrls: ['./vehicle-requisition.component.scss']
+  styleUrls: ['./vehicle-requisition.component.scss'],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+
 })
 export default class VehicleRequisitionComponent implements OnInit{
   vehicleForm: FormGroup;
@@ -54,8 +57,14 @@ sortDirection: 'asc' | 'desc' = 'asc';
     classes: "myclass custom-class", // Custom classes for styling
   };
   todayDate: string;
-  constructor(private authService:AuthService, private fb:FormBuilder, 
-    private vehicleService:VehicleRequisitionService, private toastr:ToastrService, private empService:EmployeeService){
+
+  constructor(
+    private authService:AuthService, 
+    private fb:FormBuilder, 
+    private vehicleService:VehicleRequisitionService,
+     private toastr:ToastrService, private empService:EmployeeService,
+    private spinner: NgxSpinnerService,
+  private cdr:ChangeDetectorRef){
    
     this.loggedInUser = this.authService.getIdFromToken();
     const today = new Date();
@@ -78,48 +87,48 @@ sortDirection: 'asc' | 'desc' = 'asc';
     });
 
   // Listen for changes to the pickup date
-  this.vehicleForm.get('pickupDate')?.valueChanges.subscribe(value => {
-    const returnDateControl = this.vehicleForm.get('returnDate');
-    if (value) {
-      // Set the return date to be at least the pickup date
-      const pickupDate = new Date(value);
-      returnDateControl?.setValue(pickupDate.toISOString().split('T')[0]);
+  // this.vehicleForm.get('pickupDate')?.valueChanges.subscribe(value => {
+  //   const returnDateControl = this.vehicleForm.get('returnDate');
+  //   if (value) {
+  //     // Set the return date to be at least the pickup date
+  //     const pickupDate = new Date(value);
+  //     returnDateControl?.setValue(pickupDate.toISOString().split('T')[0]);
 
-      // Set the minimum return date to be the day after the pickup date
-      const minReturnDate = new Date(value);
-      minReturnDate.setDate(minReturnDate.getDate() + 1); // Ensure return date is after pickup date
+  //     // Set the minimum return date to be the day after the pickup date
+  //     const minReturnDate = new Date(value);
+  //     minReturnDate.setDate(minReturnDate.getDate() + 1); // Ensure return date is after pickup date
 
-      // Disable past dates for the return date (min date validation)
-      returnDateControl?.setValidators([
-        Validators.required,
-        Validators.min(minReturnDate.getTime()) // Convert to timestamp for comparison
-      ]);
-    } else {
-      // If no pickup date is selected, remove validators
-      returnDateControl?.setValidators([Validators.required]);
-    }
-    returnDateControl?.updateValueAndValidity();
-  });
+  //     // Disable past dates for the return date (min date validation)
+  //     returnDateControl?.setValidators([
+  //       Validators.required,
+  //       Validators.min(minReturnDate.getTime()) // Convert to timestamp for comparison
+  //     ]);
+  //   } else {
+  //     // If no pickup date is selected, remove validators
+  //     returnDateControl?.setValidators([Validators.required]);
+  //   }
+  //   returnDateControl?.updateValueAndValidity();
+  // });
 
-  // Listen for changes to the return date
-  this.vehicleForm.get('returnDate')?.valueChanges.subscribe(value => {
-    const pickupDate = this.vehicleForm.get('pickupDate')?.value;
-    const returnDateControl = this.vehicleForm.get('returnDate');
+  // // Listen for changes to the return date
+  // this.vehicleForm.get('returnDate')?.valueChanges.subscribe(value => {
+  //   const pickupDate = this.vehicleForm.get('pickupDate')?.value;
+  //   const returnDateControl = this.vehicleForm.get('returnDate');
 
-    if (pickupDate && value) {
-      const pickupDateObject = new Date(pickupDate);
-      const returnDateObject = new Date(value);
+  //   if (pickupDate && value) {
+  //     const pickupDateObject = new Date(pickupDate);
+  //     const returnDateObject = new Date(value);
 
-      // If return date is earlier than pickup date, show the error message
-      if (returnDateObject < pickupDateObject) {
-        returnDateControl?.setErrors({ invalidReturnDate: true });
-      } else {
-        returnDateControl?.setErrors(null); // Clear the error if the return date is valid
-      }
-    }
+  //     // If return date is earlier than pickup date, show the error message
+  //     if (returnDateObject < pickupDateObject) {
+  //       returnDateControl?.setErrors({ invalidReturnDate: true });
+  //     } else {
+  //       returnDateControl?.setErrors(null); // Clear the error if the return date is valid
+  //     }
+  //   }
 
-    returnDateControl?.updateValueAndValidity();
-  });
+  //   returnDateControl?.updateValueAndValidity();
+  // });
   }
 
   formatDate(date: Date): string {
@@ -127,11 +136,11 @@ sortDirection: 'asc' | 'desc' = 'asc';
   }
 
   ngOnInit(): void {
-    this.getEmployees();
-    this.getCustomerFromSql();
-    this.getProjectFromSql();
-    this.getReason();
-    this.getVehicleType();
+    // this.getEmployees();
+    // this.getCustomerFromSql();
+    // this.getProjectFromSql();
+    // this.getReason();
+    // this.getVehicleType();
     this.getVehicleRequestData()
 
   }
@@ -175,14 +184,17 @@ sortDirection: 'asc' | 'desc' = 'asc';
    }
 
   getVehicleRequestData(){
+    this.spinner.show();
     this.vehicleService.getVehicleRequestData().subscribe(data => {
       this.vehicleRequestData = data;
       this.filteredData = [...this.vehicleRequestData]; 
       this.sliceTableData(this.page);
+      this.cdr.detectChanges();
+      this.spinner.hide();
     })
   }
 
-  downloadExcel = this.debounce(() => {
+downloadExcel = this.debounce(() => {
   const Heading = [[
     'Employee Name', 'Department', 'Pickup Date', 'Return Date',
     'Vehicle Name', 'Destination', 'Travel Reason', 'Anticipated KM',
